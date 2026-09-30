@@ -1,0 +1,45 @@
+# Baseline: EfficientNetV2-S, 16 slices x 3 planes at 256px.
+# Fits a Kaggle T4 (16 GB) with batch 2 + grad_accum 4 under AMP.
+seed: 42
+
+paths:
+  data_dir: /kaggle/input/rsna-knee-abnormality-detection
+  work_dir: work                       # folds, targets, caches, checkpoints
+  volume_cache: work/volumes           # uint8 .npy per selected series
+
+data:
+  slices_per_plane: 16                 # K 2.5D slices sampled per plane
+  cache_depth: 32                      # slices stored per cached volume
+  image_size: 256
+
+model:
+  backbone: tf_efficientnetv2_s.in21k_ft_in1k   # Apache-2.0 weights
+  pretrained: true
+  dim: 256
+  context_layers: 1
+  dropout: 0.2
+  grad_checkpointing: false
+
+train:
+  folds: [0, 1, 2, 3, 4]
+  n_splits: 5
+  epochs: 12
+  batch_size: 2
+  grad_accum: 4
+  lr: 3.0e-4
+  backbone_lr_mult: 0.1
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  clip_grad: 1.0
+  num_workers: 4
+  gold_weight: 3.0
+  # Up-weight labels that are rare or have the lowest AUC. Every label counts
+  # equally in macro AUC, so the weakest label is the cheapest one to improve.
+  label_weights:
+    Fracture: 2.0
+    PF OA: 1.5
+    Synovitis: 1.5
+
+infer:
+  tta_flip: true
+  time_budget_hours: 8.5               # hard Kaggle limit is 9 h

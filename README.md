@@ -1,1 +1,71 @@
-# RSNA-Knee
+# RSNA Knee Abnormality Detection
+
+Pipeline for the [RSNA Knee Abnormality Detection](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection)
+Kaggle competition: predict 12 abnormalities from multi-plane knee MRI, scored
+by macro AUC.
+
+The core difficulty: only ~58 of 4,407 training studies have labels, while the
+rest have free-text multilingual reports that are **not** available at test
+time. The pipeline turns reports into calibrated soft labels with an LLM, then
+trains an image-only model on them.
+
+- **[docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)**: constraints → design decisions, and where the score comes from.
+- **[docs/PROMPT_DESIGN.md](docs/PROMPT_DESIGN.md)**: how the report-extraction prompt is built and iterated.
+
+## Layout
+
+```
+src/rsna_knee/
+  labels/     prompts.py (the prompt), schema.py, extract.py (Claude API), targets.py (calibration)
+  data/       dicom.py, series.py (series selection), cv.py (scanner-grouped folds), dataset.py (2.5D)
+  models/     net.py: shared 2D backbone + label-wise attention over (plane, slice)
+  engine.py   training loop, TTA inference with deadline
+  losses.py, metrics.py, config.py, constants.py
+scripts/      numbered pipeline steps (below)
+configs/      default.yaml
+tests/        synthetic-DICOM unit + end-to-end tests
+```
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+export ANTHROPIC_API_KEY=...        # or `ant auth login`
+D=/path/to/rsna-knee-abnormality-detection
+
+# 1-2  Labels: iterate the prompt on gold studies, then run the bulk batch
+python scripts/extract_labels.py --train-csv $D/train.csv --only-gold --mode sync
+python scripts/eval_labels.py    --train-csv $D/train.csv
+python scripts/extract_labels.py --train-csv $D/train.csv --mode batch
+python scripts/extract_labels.py --train-csv $D/train.csv --mode sync    # retry failures
+# 3    Soft targets (uses work/label_mapping.csv from step 2)
+python scripts/build_targets.py  --train-csv $D/train.csv
+# 4-5  Series selection, grouped folds, volume cache
+python scripts/make_folds.py  paths.data_dir=$D
+python scripts/preprocess.py  paths.data_dir=$D
+# 6    Train (any config key can be overridden: key.sub=value)
+python scripts/train.py --name effv2s paths.data_dir=$D
+# 6b   Round 2: blend OOF predictions into the targets and retrain
+python scripts/build_targets.py --train-csv $D/train.csv --teacher work/runs/effv2s/oof.csv
+python scripts/train.py --name effv2s_r2 paths.data_dir=$D
+# 7    Kaggle notebook (upload work/runs/<name>/fold*.pt as a dataset)
+python scripts/predict.py --checkpoints /kaggle/input/<weights> --out submission.csv
+```
+
+On Kaggle: attach offline wheels for `timm`, `pylibjpeg`, `pylibjpeg-libjpeg`
+and `pylibjpeg-openjpeg`. Internet is off.
+
+## Tests
+
+```bash
+pytest -q
+```
+
+The tests build a small synthetic DICOM dataset and run selection, decoding,
+training, OOF evaluation and the `predict.py` submission end to end on CPU.
+
+## Status
+
+The code is tested on synthetic data only: the real competition data was not
+reachable while this was written. Before the first real run, check the column
+names listed at the end of `docs/SYSTEM_DESIGN.md`.
