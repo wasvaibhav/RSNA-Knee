@@ -55,6 +55,21 @@ python scripts/predict.py --checkpoints /kaggle/input/<weights> --out submission
 On Kaggle: attach offline wheels for `timm`, `pylibjpeg`, `pylibjpeg-libjpeg`
 and `pylibjpeg-openjpeg`. Internet is off.
 
+## Submit
+
+Upload **`kaggle/rsna_knee_submission.ipynb`** as a Kaggle notebook (File →
+Import Notebook), add the competition data, turn Internet off, and submit.
+It is self-contained (the package is embedded) and always writes a valid
+`submission.csv`:
+
+- **Weights attached** (a dataset with `fold*.pt` from `scripts/train.py`):
+  runs the image model, auto-detected.
+- **No weights**: fits a metadata fallback on the gold studies in seconds.
+  It is valid but weak (expect roughly 0.6).
+
+After changing any code, regenerate it with `python scripts/build_notebook.py`.
+A test fails if the committed notebook is stale.
+
 ## Tests
 
 ```bash
