@@ -12,7 +12,12 @@ import build_notebook
 from rsna_knee.constants import LABELS, STUDY_ID
 
 ROOT = Path(__file__).resolve().parents[1]
-NB = ROOT / "kaggle" / "rsna_knee_submission.ipynb"
+NB = ROOT / "kaggle" / build_notebook.SUBMISSION_NB
+TRAIN_NB = ROOT / "kaggle" / build_notebook.TRAIN_NB
+TINY = (
+    "model.backbone=resnet18 model.pretrained=false data.slices_per_plane=4 data.cache_depth=6 "
+    "data.image_size=32 train.epochs=1 train.batch_size=2 train.grad_accum=1 train.num_workers=0 train.n_splits=2"
+)
 
 
 def run_notebook(nb_path: Path, cwd: Path, env: dict[str, str]) -> None:
@@ -40,8 +45,9 @@ for cell in nb["cells"]:
     subprocess.run([sys.executable, "-c", driver], check=True, env={**os.environ, **env})
 
 
-def test_committed_notebook_is_up_to_date():
-    assert NB.read_text() == build_notebook.render(), "run: python scripts/build_notebook.py"
+def test_committed_notebooks_are_up_to_date():
+    for name in build_notebook.NOTEBOOKS:
+        assert (ROOT / "kaggle" / name).read_text() == build_notebook.render(name), "run: python scripts/build_notebook.py"
 
 
 def test_notebook_writes_valid_submission_without_weights(fake_data, tmp_path):
@@ -60,3 +66,20 @@ def test_notebook_has_no_api_dependency():
     nb = json.loads(NB.read_text())
     code = "".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     assert "import anthropic" not in code
+
+
+def test_train_notebook_then_submission_with_its_weights(fake_data, tmp_path):
+    work = tmp_path / "work"
+    env = {
+        "RSNA_DATA_DIR": str(fake_data), "RSNA_WORK_DIR": str(work), "RSNA_CACHE_DIR": str(tmp_path / "vol"),
+        "RSNA_FOLDS": "0,1", "RSNA_OVERRIDES": TINY, "ANTHROPIC_API_KEY": "",
+    }
+    (tmp_path / "train_nb").mkdir()
+    run_notebook(TRAIN_NB, tmp_path / "train_nb", env)  # no API key -> gold-only path
+    ckpts = sorted((work / "runs" / "kaggle_t4").glob("fold*.pt"))
+    assert [p.name for p in ckpts] == ["fold0.pt", "fold1.pt"]
+
+    (tmp_path / "sub_nb").mkdir()
+    run_notebook(NB, tmp_path / "sub_nb", {"RSNA_DATA_DIR": str(fake_data), "RSNA_WEIGHTS_DIR": str(work)})
+    sub = pd.read_csv(tmp_path / "sub_nb" / "submission.csv", dtype={STUDY_ID: str})
+    assert len(sub) == 6 and sub[LABELS].notna().all().all()

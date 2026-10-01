@@ -126,8 +126,14 @@ def train_fold(
     selection: pd.DataFrame,
     source: Any,
     out_dir: str | Path,
+    deadline: float | None = None,
 ) -> pd.DataFrame:
-    """Train one fold, save the best checkpoint, return out-of-fold predictions."""
+    """Train one fold, save the best checkpoint, return out-of-fold predictions.
+
+    ``deadline`` (a ``time.time()`` value): stop before an epoch that would not
+    finish in time. The best checkpoint so far is kept, so a Kaggle session that
+    runs short still produces usable weights.
+    """
     t, d = cfg["train"], cfg["data"]
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -152,7 +158,11 @@ def train_fold(
 
     best, best_preds, step = float("-inf"), None, 0
     ckpt = out_dir / f"fold{fold}.pt"
+    epoch_seconds = 0.0
     for epoch in range(t["epochs"]):
+        if deadline is not None and best_preds is not None and time.time() + epoch_seconds > deadline:
+            print(f"[fold {fold}] stopping after {epoch} epochs: time budget reached", flush=True)
+            break
         model.train()
         t0, running = time.time(), 0.0
         for i, batch in enumerate(tr_loader):
@@ -182,6 +192,7 @@ def train_fold(
             f"({time.time() - t0:.0f}s)",
             flush=True,
         )
+        epoch_seconds = time.time() - t0
         if best_preds is None or score > best:
             best, best_preds = score, preds
             torch.save({"model": model.state_dict(), "cfg": cfg, "fold": fold, "score": best}, ckpt)

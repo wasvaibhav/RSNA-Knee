@@ -1,0 +1,44 @@
+# Sized to finish preprocessing + 5 folds inside one Kaggle GPU session (T4, 12 h).
+# Cache: ~13k series x 24x224x224 uint8 ~= 16 GB (kept out of /kaggle/working).
+seed: 42
+
+paths:
+  data_dir: /kaggle/input/rsna-knee-abnormality-detection
+  work_dir: /kaggle/working/work
+  volume_cache: /kaggle/temp/volumes
+
+data:
+  slices_per_plane: 12
+  cache_depth: 24
+  image_size: 224
+
+model:
+  backbone: tf_efficientnetv2_b0.in1k   # Apache-2.0, fast; scale up once CV is trusted
+  pretrained: true
+  dim: 256
+  context_layers: 1
+  dropout: 0.2
+  grad_checkpointing: false
+
+train:
+  folds: [0, 1, 2, 3, 4]
+  n_splits: 5
+  epochs: 10
+  batch_size: 4
+  grad_accum: 2
+  lr: 3.0e-4
+  backbone_lr_mult: 0.1
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  clip_grad: 1.0
+  num_workers: 4
+  gold_weight: 3.0
+  time_budget_hours: null   # set by the notebook from the time left in the session
+  label_weights:
+    Fracture: 2.0
+    PF OA: 1.5
+    Synovitis: 1.5
+
+infer:
+  tta_flip: true
+  time_budget_hours: 8.5

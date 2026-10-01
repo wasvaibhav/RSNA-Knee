@@ -55,6 +55,15 @@ python scripts/predict.py --checkpoints /kaggle/input/<weights> --out submission
 On Kaggle: attach offline wheels for `timm`, `pylibjpeg`, `pylibjpeg-libjpeg`
 and `pylibjpeg-openjpeg`. Internet is off.
 
+## Train on Kaggle (one notebook)
+
+Import **`kaggle/rsna_knee_train.ipynb`** into Kaggle. Add the competition data,
+add the secret `ANTHROPIC_API_KEY`, then select GPU T4 x2, turn Internet on, and
+*Save & Run All*. It runs report labelling → folds → preprocessing → 5-fold
+training inside one session (it stops cleanly before the 12 h limit). The trained
+`fold*.pt` files end up in its output. The bulk LLM pass is skipped if its
+projected cost exceeds `MAX_BULK_COST_USD`.
+
 ## Submit
 
 Upload **`kaggle/rsna_knee_submission.ipynb`** as a Kaggle notebook (File →
@@ -67,7 +76,7 @@ It is self-contained (the package is embedded) and always writes a valid
 - **No weights**: fits a metadata fallback on the gold studies in seconds.
   It is valid but weak (expect roughly 0.6).
 
-After changing any code, regenerate it with `python scripts/build_notebook.py`.
+After changing any code, regenerate both notebooks with `python scripts/build_notebook.py`.
 A test fails if the committed notebook is stale.
 
 ## Tests

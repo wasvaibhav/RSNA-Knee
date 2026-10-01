@@ -28,7 +28,8 @@ def make_extraction(status: str = "absent", grade: str = "none", **overrides) ->
 
 def fake_message(payload: dict | str, stop_reason: str = "end_turn"):
     text = payload if isinstance(payload, str) else json.dumps(payload)
-    return SimpleNamespace(stop_reason=stop_reason, stop_details=None, content=[SimpleNamespace(type="text", text=text)])
+    usage = SimpleNamespace(input_tokens=3000, output_tokens=1500, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    return SimpleNamespace(stop_reason=stop_reason, stop_details=None, usage=usage, content=[SimpleNamespace(type="text", text=text)])
 
 
 def test_prompt_covers_every_label_and_is_report_independent():
@@ -145,3 +146,12 @@ def test_crossfit_quality_perfect_extractor():
     }
     q = crossfit_quality(categories_frame(ext), gold)
     assert q.min() > 0.99
+
+
+def test_estimate_cost_from_cached_usage(tmp_path):
+    cache = tmp_path / "ext.jsonl"
+    assert extract.estimate_cost(cache, 100) is None
+    extract.append_cache(cache, "a", make_extraction(), "m", fake_message(make_extraction()).usage)
+    est = extract.estimate_cost(cache, 1000, batch=True)
+    per = (3000 * 4.0 + 1500 * 20.0) / 1e6 * 0.5
+    assert est["sample"] == 1 and abs(est["total_usd"] - per * 1000) < 1e-9
