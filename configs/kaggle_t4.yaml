@@ -1,15 +1,19 @@
-# Sized to finish preprocessing + 5 folds inside one Kaggle GPU session (T4, 12 h).
-# Cache: ~13k series x 24x224x224 uint8 ~= 16 GB (kept out of /kaggle/working).
+# Sized for one Kaggle GPU session (T4, 12 h): preprocessing + as many folds as fit.
+# Cache: up to 6 series/study x 16x224x224 uint8 ~= 0.8 MB each (~20 GB, kept out of /kaggle/working).
 seed: 42
 
 paths:
   data_dir: /kaggle/input/rsna-knee-abnormality-detection
   work_dir: /kaggle/working/work
-  volume_cache: /kaggle/temp/volumes
+  volume_cache: /kaggle/temp/volumes_v2   # v2 = canonical orientation + FOV crop (not compatible with v1)
 
 data:
-  slices_per_plane: 12
-  cache_depth: 24
+  slots: plane_fs        # 6 slots: plane x fluid-sensitive / not
+  canonical: true        # anatomical orientation + all knees mirrored to "left"
+  fov_mm: 140            # fixed physical field of view
+  hflip: false           # must stay off when canonical
+  slices_per_plane: 8    # per slot; 6 x 8 = 48 slices per study
+  cache_depth: 16
   image_size: 224
 
 model:

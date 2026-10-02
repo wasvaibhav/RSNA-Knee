@@ -22,7 +22,7 @@ from rsna_knee.baseline import MetadataBaseline, study_features
 from rsna_knee.constants import LABELS, SERIES_ID, STUDY_ID
 from rsna_knee.data.dataset import DicomVolumes, KneeDataset
 from rsna_knee.data.series import select_series
-from rsna_knee.engine import build_model, predict
+from rsna_knee.engine import build_model, data_options, predict
 
 
 def load_models(ckpt_dir: Path, max_models: int | None) -> tuple[list[torch.nn.Module], dict | None]:
@@ -94,8 +94,11 @@ def make_submission(
 
     models, cfg = load_models(Path(checkpoints), max_models) if checkpoints else ([], None)
     if models:
-        d = cfg["data"]
-        ds = KneeDataset(ids, select_series(series_df), DicomVolumes(root, d["cache_depth"], d["image_size"]), d["slices_per_plane"], d["image_size"])
+        d, opt = cfg["data"], data_options(cfg)
+        source = DicomVolumes(root, d["cache_depth"], d["image_size"], canonical=opt["canonical"], fov_mm=opt["fov_mm"])
+        ds = KneeDataset(ids, select_series(series_df, opt["slots"]), source, d["slices_per_plane"], d["image_size"])
+        # A flipped canonical (laterality-normalised) knee is a different knee: no flip TTA then.
+        tta = tta and opt["hflip"]
         loader = DataLoader(ds, batch_size=batch_size, num_workers=workers, pin_memory=torch.cuda.is_available())
         preds = predict(models, loader, tta_flip=tta, deadline=t_start + time_budget_hours * 3600)
         source = f"image model ({len(models)} checkpoints)"

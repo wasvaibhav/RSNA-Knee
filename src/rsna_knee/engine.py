@@ -12,11 +12,22 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from rsna_knee.constants import FLIPPABLE_PLANES, LABELS, PLANES
+from rsna_knee.constants import FLIPPABLE_PLANES, LABELS, slot_names, slot_plane
 from rsna_knee.data.dataset import KneeDataset
 from rsna_knee.losses import masked_bce
 from rsna_knee.metrics import macro_auc, per_label_auc
 from rsna_knee.models import KneeNet
+
+
+def data_options(cfg: dict[str, Any]) -> dict[str, Any]:
+    """Preprocessing options with defaults that reproduce checkpoints made before they existed."""
+    d = cfg["data"]
+    return {
+        "slots": d.get("slots", "planes"),
+        "canonical": bool(d.get("canonical", False)),
+        "fov_mm": d.get("fov_mm"),
+        "hflip": bool(d.get("hflip", not d.get("canonical", False))),
+    }
 
 
 def build_model(cfg: dict[str, Any], pretrained: bool | None = None) -> KneeNet:
@@ -40,6 +51,7 @@ def _build(cfg: dict[str, Any], pretrained: bool) -> KneeNet:
         context_layers=m.get("context_layers", 1),
         dropout=m.get("dropout", 0.2),
         grad_checkpointing=m.get("grad_checkpointing", False),
+        n_slots=len(slot_names(data_options(cfg)["slots"])),
     )
 
 
@@ -92,7 +104,9 @@ def predict(
     that scores beats a notebook that times out and scores nothing.
     """
     device = _device()
-    flip_planes = torch.tensor([p in FLIPPABLE_PLANES for p in PLANES], device=device)
+    slots = getattr(loader.dataset, "slots", None) or []
+    flip_planes = torch.tensor([slot_plane(s) in FLIPPABLE_PLANES for s in slots], device=device)
+    tta_flip = tta_flip and bool(flip_planes.any())
     ids, probs = [], []
     for batch in loader:
         if deadline is not None and time.time() > deadline:
@@ -154,7 +168,8 @@ def train_fold(
     labelled = targets.index[targets[LABELS].notna().any(axis=1)]
     tr_ids = [s for s in labelled if folds.get(s, -1) != fold and s in selection.index]
     va_ids = [s for s in labelled if folds.get(s, -1) == fold and s in selection.index]
-    common = dict(selection=selection, source=source, slices_per_plane=d["slices_per_plane"], image_size=d["image_size"], targets=targets)
+    common = dict(selection=selection, source=source, slices_per_plane=d["slices_per_plane"], image_size=d["image_size"],
+                  targets=targets, hflip=data_options(cfg)["hflip"])
     tr_loader = _loader(KneeDataset(tr_ids, augment=True, **common), cfg, shuffle=True)
     va_loader = _loader(KneeDataset(va_ids, augment=False, **common), cfg, shuffle=False)
 

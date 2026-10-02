@@ -74,8 +74,18 @@ def test_train_notebook_then_submission_with_its_weights(fake_data, tmp_path):
         "RSNA_DATA_DIR": str(fake_data), "RSNA_WORK_DIR": str(work), "RSNA_CACHE_DIR": str(tmp_path / "vol"),
         "RSNA_FOLDS": "0,1", "RSNA_OVERRIDES": TINY, "ANTHROPIC_API_KEY": "",
     }
+    # A public label table in a competitor's format (probability columns with a suffix).
+    train = pd.read_csv(fake_data / "train.csv", dtype={STUDY_ID: str})
+    table = pd.DataFrame({STUDY_ID: train[STUDY_ID], **{f"{l}_prob": 0.8 for l in LABELS}})
+    table.to_csv(tmp_path / "public_labels.csv", index=False)
+    env["RSNA_LABEL_TABLES"] = str(tmp_path / "public_labels.csv")
     (tmp_path / "train_nb").mkdir()
-    run_notebook(TRAIN_NB, tmp_path / "train_nb", env)  # no API key -> gold-only path
+    run_notebook(TRAIN_NB, tmp_path / "train_nb", env)  # no API key -> rules + public table
+    targets = pd.read_csv(work / "targets.csv", index_col=0)
+    non_gold = targets[~targets["is_gold"]]
+    assert len(non_gold) and (non_gold[LABELS] == 0.8).all().all()  # table values used for report-only studies
+    assert set(pd.read_csv(work / "selection.csv", index_col=0).columns) == {
+        "Sagittal|fs", "Sagittal|nonfs", "Coronal|fs", "Coronal|nonfs", "Axial|fs", "Axial|nonfs"}
     ckpts = sorted((work / "runs" / "kaggle_t4").glob("fold*.pt"))
     assert [p.name for p in ckpts] == ["fold0.pt", "fold1.pt"]
 

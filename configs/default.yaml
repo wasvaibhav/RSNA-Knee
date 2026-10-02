@@ -1,15 +1,19 @@
-# Baseline: EfficientNetV2-S, 16 slices x 3 planes at 256px.
-# Fits a Kaggle T4 (16 GB) with batch 2 + grad_accum 4 under AMP.
+# Baseline: EfficientNetV2-S, 6 slots (plane x fluid-sensitive) x 12 slices at 256px,
+# canonical orientation + 140 mm FOV. For a T4: batch 2 + grad_accum 4 under AMP.
 seed: 42
 
 paths:
   data_dir: /kaggle/input/rsna-knee-abnormality-detection
   work_dir: work                       # folds, targets, caches, checkpoints
-  volume_cache: work/volumes           # uint8 .npy per selected series
+  volume_cache: work/volumes_v2        # uint8 .npy per selected series (v2 = canonical + FOV crop)
 
 data:
-  slices_per_plane: 16                 # K 2.5D slices sampled per plane
-  cache_depth: 32                      # slices stored per cached volume
+  slots: plane_fs                      # plane x fluid-sensitive / not (6 slots); "planes" = 3
+  canonical: true                      # anatomical orientation + all knees mirrored to "left"
+  fov_mm: 140                          # fixed physical field of view (mm)
+  hflip: false                         # must stay off when canonical
+  slices_per_plane: 12                 # K 2.5D slices sampled per slot
+  cache_depth: 24                      # slices stored per cached volume
   image_size: 256
 
 model:

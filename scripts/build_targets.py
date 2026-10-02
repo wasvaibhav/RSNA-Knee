@@ -23,6 +23,10 @@ def main() -> None:
     ap.add_argument("--cache", default="work/extractions.jsonl")
     ap.add_argument("--mapping", default="work/label_mapping.csv", help="from eval_labels.py; defaults used if missing")
     ap.add_argument("--gold-weight", type=float, default=3.0)
+    ap.add_argument("--label-table", nargs="*", default=[],
+                    help="public report-label tables (CSV/parquet); fused and preferred over --cache extractions")
+    ap.add_argument("--table-weight", type=float, default=1.0,
+                    help="weight of the fused tables vs. our own extractions where both exist (1 = tables only)")
     ap.add_argument("--teacher", default=None, help="OOF predictions CSV (study x 12 labels)")
     ap.add_argument("--teacher-alpha", type=float, default=0.3)
     ap.add_argument("--out", default="work/targets.csv")
@@ -32,6 +36,30 @@ def main() -> None:
     gold = df[LABELS].astype(float)
     mapping = pd.read_csv(args.mapping, index_col=0) if Path(args.mapping).exists() else default_mapping()
     targets = build_training_targets(list(df.index), load_cache(args.cache), gold, mapping, args.gold_weight)
+
+    if args.label_table:
+        from rsna_knee.labels.public_tables import fuse, load_label_table
+        from rsna_knee.metrics import per_label_auc
+
+        tables = []
+        for path in args.label_table:
+            try:
+                t = load_label_table(path, mapping)
+            except Exception as e:  # a malformed table must not stop training
+                print(f"skipping label table {path}: {e}")
+                continue
+            g = gold.dropna().index.intersection(t.index)
+            aucs = per_label_auc(gold.loc[g, LABELS].to_numpy(float), t.loc[g, LABELS].fillna(0.5).to_numpy(float)) if len(g) else []
+            print(f"label table {path}: {len(t)} studies, gold AUC {pd.Series(aucs).mean():.4f} on {len(g)} gold")
+            tables.append(t)
+        if tables:
+            table = fuse(tables).reindex(targets.index)
+            ok = table[LABELS].notna() & ~targets["is_gold"].to_numpy()[:, None]
+            own = targets[LABELS]
+            w = args.table_weight
+            mixed = table[LABELS].where(own.isna(), w * table[LABELS] + (1 - w) * own)
+            targets[LABELS] = own.where(~ok, mixed)
+            print(f"label tables applied to {int(ok.any(axis=1).sum())} non-gold studies (weight {w})")
 
     if args.teacher:
         teacher = pd.read_csv(args.teacher, index_col=0).reindex(targets.index)

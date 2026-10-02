@@ -68,10 +68,18 @@ the sagittal stack, the MCL on coronal, PF OA on axial, and each label finds
 its own evidence. A missing plane is masked out of the softmax, and the
 attention maps show where the model looked.
 
-**6. Anatomy-aware augmentation.** Left-right flips only on coronal and axial.
-A flipped left knee is a valid right knee, and medial stays medial. Sagittal
-images are shown anterior-left by convention, so a sagittal flip creates
-images that never occur. The same rule applies to TTA.
+**6. Canonical orientation, laterality and physical scale.** Every series is
+put into one anatomical frame (fixed column/row/slice directions in DICOM
+patient space), and right knees are mirrored into left knees. Medial is then
+always on the same side and at the same end of the sagittal stack. Volumes
+are cropped to a fixed 140 mm field of view, so anatomy has the same scale
+across sites. Horizontal flips (augmentation and TTA) are disabled in this
+mode, because a flipped canonical knee is a right knee again. Laterality
+comes from DICOM tags, then the series description, then geometry (knee
+centre x > 0 means the patient's left). `preprocess.py` prints which source
+was used, so you can check that normalisation actually happened on the real
+data. The older raw-orientation mode with anatomy-aware flips is still
+available (`data.canonical: false`).
 
 **7. The notebook never fails.** Every test study gets a row. Corrupt or
 missing series are masked, not raised. A deadline stops inference early and
@@ -91,6 +99,13 @@ findings, and the image model catches some. Gold labels are never blended.
 4. **Backbone and resolution.** EfficientNetV2-S at 256 is the baseline. Try
    ConvNeXt-S/B and 384px when CV shows the gain.
 5. **Ensembling.** 5 folds × 2–3 backbones, within the time budget.
+
+## Inputs: 6 slots
+
+Each study contributes up to 6 series: 3 planes × fluid-sensitive or not
+(`data.slots: plane_fs`). A missing slot is masked out of the attention
+softmax. See EXPERIMENTS.md for the change log and COMPETITION_INTEL.md for
+the leaderboard context.
 
 ## Not verified yet
 

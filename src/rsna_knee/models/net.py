@@ -34,6 +34,7 @@ class KneeNet(nn.Module):
         num_labels: int = NUM_LABELS,
         dropout: float = 0.2,
         grad_checkpointing: bool = False,
+        n_slots: int = len(PLANES),
     ):
         super().__init__()
         self.encoder = timm.create_model(backbone, pretrained=pretrained, num_classes=0, in_chans=3)
@@ -41,7 +42,7 @@ class KneeNet(nn.Module):
             self.encoder.set_grad_checkpointing(True)
         feat = self.encoder.num_features
         self.proj = nn.Sequential(nn.Linear(feat, dim), nn.LayerNorm(dim))
-        self.plane_emb = nn.Parameter(torch.zeros(len(PLANES), dim))
+        self.plane_emb = nn.Parameter(torch.zeros(n_slots, dim))  # one embedding per input slot
         self.slice_emb = nn.Parameter(torch.zeros(slices_per_plane, dim))
         nn.init.trunc_normal_(self.plane_emb, std=0.02)
         nn.init.trunc_normal_(self.slice_emb, std=0.02)

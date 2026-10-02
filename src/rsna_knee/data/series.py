@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from rsna_knee.constants import PLANES, SERIES_ID, STUDY_ID
+from rsna_knee.constants import PLANES, SERIES_ID, STUDY_ID, slot_names
 
 IDEAL_SLICES = (20, 60)
 
@@ -28,12 +28,22 @@ def score_series(row: pd.Series) -> float:
     return score
 
 
-def select_series(series_df: pd.DataFrame) -> pd.DataFrame:
-    """Return study x plane table of chosen SeriesInstanceUIDs (NaN if a plane is missing)."""
+def select_series(series_df: pd.DataFrame, mode: str = "planes") -> pd.DataFrame:
+    """Return study x slot table of chosen SeriesInstanceUIDs (NaN where a slot is empty).
+
+    ``mode="planes"``: one column per plane. ``mode="plane_fs"``: one column per
+    plane x fluid-sensitivity ("Sagittal|fs", "Sagittal|nonfs", ...).
+    """
     df = series_df.copy()
     df["_score"] = df.apply(score_series, axis=1)
     df = df[df["Anatomical_Plane"].isin(PLANES)]
-    best = df.sort_values([STUDY_ID, "Anatomical_Plane", "_score", SERIES_ID], ascending=[True, True, False, True])
-    best = best.drop_duplicates([STUDY_ID, "Anatomical_Plane"])
-    table = best.pivot(index=STUDY_ID, columns="Anatomical_Plane", values=SERIES_ID)
-    return table.reindex(columns=PLANES)
+    if mode == "plane_fs":
+        fs = df.get("Fluid_Sensitive", pd.Series(0, index=df.index)).fillna(0).astype(int)
+        df["_slot"] = df["Anatomical_Plane"] + "|" + fs.map({1: "fs", 0: "nonfs"})
+    else:
+        df["_slot"] = df["Anatomical_Plane"]
+    best = df.sort_values([STUDY_ID, "_slot", "_score", SERIES_ID], ascending=[True, True, False, True])
+    best = best.drop_duplicates([STUDY_ID, "_slot"])
+    table = best.pivot(index=STUDY_ID, columns="_slot", values=SERIES_ID)
+    table.columns.name = None
+    return table.reindex(columns=slot_names(mode))

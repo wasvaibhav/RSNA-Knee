@@ -39,7 +39,9 @@ def main() -> None:
     image_root = data_dir / "train_series"
 
     series_df["n_slices"] = count_slices(series_df, image_root)
-    selection = select_series(series_df)
+    from rsna_knee.engine import data_options
+
+    selection = select_series(series_df, data_options(cfg)["slots"])
     selection.to_csv(work / "selection.csv")
     print(f"selection: {len(selection)} studies; missing planes:\n{selection.isna().sum().to_string()}")
 

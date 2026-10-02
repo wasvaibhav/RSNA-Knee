@@ -11,6 +11,8 @@ trains an image-only model on them.
 
 - **[docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md)**: constraints → design decisions, and where the score comes from.
 - **[docs/PROMPT_DESIGN.md](docs/PROMPT_DESIGN.md)**: how the report-extraction prompt is built and iterated.
+- **[docs/COMPETITION_INTEL.md](docs/COMPETITION_INTEL.md)**: leaderboard state and what top teams do.
+- **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)**: what changed, how it was verified, expected impact.
 
 ## Layout
 
@@ -59,7 +61,8 @@ and `pylibjpeg-openjpeg`. Internet is off.
 
 Import **`kaggle/rsna_knee_train.ipynb`** into Kaggle. Add the competition data,
 select GPU T4 x2, turn Internet on (for pretrained backbone weights), and
-*Save & Run All*. **No API key is needed.** Reports are labelled by a free,
+*Save & Run All*. **No API key is needed.** Recommended: also *Add Input* →
+`pilkwang/rsna-knee-llm-labels` (free public LLM labels). It is detected automatically. Reports are labelled by a free,
 offline multilingual rule-based reader (`labels/rules.py`). An optional
 `ANTHROPIC_API_KEY` secret switches to Claude for more accurate labels. It runs report labelling → folds → preprocessing → 5-fold
 training inside one session (it stops cleanly before the 12 h limit). The trained

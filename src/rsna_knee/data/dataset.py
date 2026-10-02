@@ -16,7 +16,7 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset
 
-from rsna_knee.constants import FLIPPABLE_PLANES, LABELS, PLANES
+from rsna_knee.constants import FLIPPABLE_PLANES, LABELS, slot_plane
 from rsna_knee.data.dicom import load_volume
 
 
@@ -30,18 +30,22 @@ class CachedVolumes:
     def __init__(self, root: str | Path):
         self.root = Path(root)
 
-    def __call__(self, study_id: str, series_id: str) -> np.ndarray:
+    def __call__(self, study_id: str, series_id: str, plane: str | None = None) -> np.ndarray:
         return np.load(self.root / f"{series_id}.npy")
 
 
 class DicomVolumes:
     """Decode on the fly (inference, or training without a cache)."""
 
-    def __init__(self, image_root: str | Path, depth: int, size: int):
+    def __init__(self, image_root: str | Path, depth: int, size: int, canonical: bool = False, fov_mm: float | None = None):
         self.root, self.depth, self.size = Path(image_root), depth, size
+        self.canonical, self.fov_mm = canonical, fov_mm
 
-    def __call__(self, study_id: str, series_id: str) -> np.ndarray:
-        return load_volume(self.root / study_id / series_id, self.depth, self.size)
+    def __call__(self, study_id: str, series_id: str, plane: str | None = None) -> np.ndarray:
+        return load_volume(
+            self.root / study_id / series_id, self.depth, self.size,
+            plane=plane if self.canonical else None, fov_mm=self.fov_mm,
+        )
 
 
 def stack_25d(vol: np.ndarray, k: int) -> np.ndarray:
@@ -52,9 +56,14 @@ def stack_25d(vol: np.ndarray, k: int) -> np.ndarray:
     return vol[idx]
 
 
-def _augment(x: np.ndarray, plane: str, rng: np.random.Generator) -> np.ndarray:
-    """x: float [k, 3, H, W] in [0, 1]."""
-    if plane in FLIPPABLE_PLANES and rng.random() < 0.5:
+def _augment(x: np.ndarray, plane: str, rng: np.random.Generator, hflip: bool = False) -> np.ndarray:
+    """x: float [k, 3, H, W] in [0, 1].
+
+    ``hflip`` must stay off for canonical (laterality-normalised) volumes: a
+    flipped canonical left knee becomes a right knee and breaks the convention
+    that medial is always on the same side.
+    """
+    if hflip and plane in FLIPPABLE_PLANES and rng.random() < 0.5:
         x = x[..., ::-1]
     # Intensity: MRI contrast varies with vendor and protocol.
     gamma = float(np.exp(rng.uniform(-0.3, 0.3)))
@@ -81,6 +90,7 @@ class KneeDataset(Dataset):
         image_size: int,
         targets: pd.DataFrame | None = None,
         augment: bool = False,
+        hflip: bool = False,
     ):
         self.ids = list(study_ids)
         self.selection = selection
@@ -89,16 +99,19 @@ class KneeDataset(Dataset):
         self.size = image_size
         self.targets = targets
         self.augment = augment
+        self.hflip = hflip
+        self.slots = list(selection.columns)  # e.g. planes, or plane x fluid-sensitivity
 
     def __len__(self) -> int:
         return len(self.ids)
 
-    def _plane(self, study: str, plane: str, rng: np.random.Generator) -> tuple[np.ndarray, bool]:
-        series = self.selection.at[study, plane] if study in self.selection.index else None
+    def _plane(self, study: str, slot: str, rng: np.random.Generator) -> tuple[np.ndarray, bool]:
+        plane = slot_plane(slot)
+        series = self.selection.at[study, slot] if study in self.selection.index else None
         if series is None or pd.isna(series):
             return np.zeros((self.k, 3, self.size, self.size), np.float32), False
         try:
-            vol = self.source(study, str(series))
+            vol = self.source(study, str(series), plane)
         except Exception as e:  # corrupt/undecodable series: mask the plane, keep the study
             print(f"[dataset] {study}/{series}: {type(e).__name__}: {e}", flush=True)
             return np.zeros((self.k, 3, self.size, self.size), np.float32), False
@@ -108,7 +121,7 @@ class KneeDataset(Dataset):
             x = torch.nn.functional.interpolate(t, size=(self.size, self.size), mode="bilinear", align_corners=False)
             x = x.reshape(self.k, 3, self.size, self.size).numpy()
         if self.augment:
-            x = _augment(x, plane, rng)
+            x = _augment(x, plane, rng, self.hflip)
         return x, True
 
     def __getitem__(self, i: int) -> dict[str, torch.Tensor | str]:
@@ -116,7 +129,7 @@ class KneeDataset(Dataset):
         # torch reseeds every DataLoader worker each epoch; deriving the numpy
         # generator from it keeps augmentations distinct across workers/epochs.
         rng = np.random.default_rng([torch.initial_seed() % 2**32, i])
-        planes, mask = zip(*(self._plane(study, p, rng) for p in PLANES))
+        planes, mask = zip(*(self._plane(study, s, rng) for s in self.slots))
         item: dict[str, torch.Tensor | str] = {
             "study_id": study,
             "x": torch.from_numpy(np.stack(planes)).float(),
