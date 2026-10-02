@@ -13,7 +13,7 @@ import _path  # noqa: F401
 import pandas as pd
 
 from rsna_knee.constants import LABELS, STUDY_ID
-from rsna_knee.labels.extract import load_cache
+from rsna_knee.labels.cache import load_cache
 from rsna_knee.labels.targets import build_training_targets, default_mapping
 
 

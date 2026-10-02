@@ -26,6 +26,7 @@ import anthropic
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
+from rsna_knee.labels import cache
 from rsna_knee.labels.prompts import PROMPT_VERSION, SYSTEM_PROMPT, user_message
 from rsna_knee.labels.schema import output_schema, validate_extraction
 
@@ -74,37 +75,13 @@ def parse_message(message: Any) -> dict:
 # ---------------------------------------------------------------- cache I/O
 
 
-def cache_key(study_id: str) -> str:
-    return f"{PROMPT_VERSION}:{study_id}"
-
-
 def load_cache(path: str | Path) -> dict[str, dict]:
     """Map study id to extraction for the *current* prompt version."""
-    out: dict[str, dict] = {}
-    path = Path(path)
-    if not path.exists():
-        return out
-    with open(path) as f:
-        for line in f:
-            if not line.strip():
-                continue
-            rec = json.loads(line)
-            if rec.get("prompt_version") == PROMPT_VERSION:
-                out[rec["study_id"]] = rec["extraction"]
-    return out
+    return cache.load_cache(path, PROMPT_VERSION)
 
 
 def append_cache(path: str | Path, study_id: str, extraction: dict, model: str, usage: Any = None) -> None:
-    rec = {"study_id": study_id, "prompt_version": PROMPT_VERSION, "model": model, "extraction": extraction}
-    if usage is not None:
-        rec["usage"] = {
-            "input_tokens": getattr(usage, "input_tokens", 0) or 0,
-            "output_tokens": getattr(usage, "output_tokens", 0) or 0,
-            "cache_read_input_tokens": getattr(usage, "cache_read_input_tokens", 0) or 0,
-            "cache_creation_input_tokens": getattr(usage, "cache_creation_input_tokens", 0) or 0,
-        }
-    with open(path, "a") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    cache.append_cache(path, study_id, extraction, model, PROMPT_VERSION, usage)
 
 
 def _pending(reports: dict[str, str], cache_path: str | Path) -> dict[str, str]:

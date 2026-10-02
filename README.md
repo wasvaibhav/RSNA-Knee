@@ -58,8 +58,10 @@ and `pylibjpeg-openjpeg`. Internet is off.
 ## Train on Kaggle (one notebook)
 
 Import **`kaggle/rsna_knee_train.ipynb`** into Kaggle. Add the competition data,
-add the secret `ANTHROPIC_API_KEY`, then select GPU T4 x2, turn Internet on, and
-*Save & Run All*. It runs report labelling → folds → preprocessing → 5-fold
+select GPU T4 x2, turn Internet on (for pretrained backbone weights), and
+*Save & Run All*. **No API key is needed.** Reports are labelled by a free,
+offline multilingual rule-based reader (`labels/rules.py`). An optional
+`ANTHROPIC_API_KEY` secret switches to Claude for more accurate labels. It runs report labelling → folds → preprocessing → 5-fold
 training inside one session (it stops cleanly before the 12 h limit). The trained
 `fold*.pt` files end up in its output. The bulk LLM pass is skipped if its
 projected cost exceeds `MAX_BULK_COST_USD`.

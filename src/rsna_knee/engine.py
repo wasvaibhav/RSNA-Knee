@@ -21,9 +21,20 @@ from rsna_knee.models import KneeNet
 
 def build_model(cfg: dict[str, Any], pretrained: bool | None = None) -> KneeNet:
     m = cfg["model"]
+    want = m.get("pretrained", True) if pretrained is None else pretrained
+    if want:
+        try:
+            return _build(cfg, True)
+        except Exception as e:  # e.g. Kaggle notebook with Internet off: weights can't download
+            print(f"WARNING: pretrained weights unavailable ({type(e).__name__}: {e}); training from scratch.", flush=True)
+    return _build(cfg, False)
+
+
+def _build(cfg: dict[str, Any], pretrained: bool) -> KneeNet:
+    m = cfg["model"]
     return KneeNet(
         backbone=m["backbone"],
-        pretrained=m.get("pretrained", True) if pretrained is None else pretrained,
+        pretrained=pretrained,
         slices_per_plane=cfg["data"]["slices_per_plane"],
         dim=m.get("dim", 256),
         context_layers=m.get("context_layers", 1),
