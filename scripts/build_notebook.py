@@ -165,7 +165,7 @@ CACHE = os.environ.get("RSNA_CACHE_DIR", "/kaggle/temp/volumes")
 SESSION_HOURS = float(os.environ.get("RSNA_SESSION_HOURS", 11.5))   # Kaggle GPU sessions end at 12 h
 RUN_LLM_LABELS = True          # needs the ANTHROPIC_API_KEY secret and Internet on
 MAX_BULK_COST_USD = 250        # the bulk pass is skipped if the projected cost is higher
-LLM_MODEL = "claude-opus-5-5"
+LLM_MODEL = "claude-opus-5-5"     # "claude-sonnet-5-5" costs about half
 LLM_EFFORT = "medium"
 FOLDS = [int(f) for f in os.environ.get("RSNA_FOLDS", "0,1,2,3,4").split(",")]
 RUN_NAME = "kaggle_t4"
@@ -237,8 +237,11 @@ if RUN_LLM_LABELS and api_key:
     if est:
         print(f"projected bulk cost: ${est['total_usd']:.0f} for {todo} reports "
               f"(${est['per_report_usd']:.3f}/report, from {est['sample']} measured)")
-    if est and est["total_usd"] > MAX_BULK_COST_USD:
-        print(f"Above MAX_BULK_COST_USD={MAX_BULK_COST_USD}; skipping the bulk pass. Raise it or use LLM_EFFORT='low'.")
+    if est is None:
+        print("Could not measure cost (gold pass failed or unknown model); skipping the bulk pass.")
+    elif est["total_usd"] > MAX_BULK_COST_USD:
+        print(f"Above MAX_BULK_COST_USD={MAX_BULK_COST_USD}; skipping the bulk pass. Raise it, "
+              "or set LLM_MODEL='claude-sonnet-5-5' / LLM_EFFORT='low'.")
     else:
         run("extract_labels.py", *llm, "--mode", "batch")                 # bulk, 50% price
         run("extract_labels.py", *llm, "--mode", "sync")                  # retry anything that failed

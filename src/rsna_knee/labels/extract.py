@@ -234,7 +234,10 @@ def reports_from_frame(df: Any, id_col: str = "StudyInstanceUID", text_col: str 
 
 
 # USD per million tokens (standard API). Batches are billed at 50%.
-PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20}}
+PRICES = {
+    "claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20},
+    "claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_read": 0.20},
+}
 
 
 def estimate_cost(cache_path: str | Path, n_reports: int, model: str = DEFAULT_MODEL, batch: bool = True) -> dict | None:
