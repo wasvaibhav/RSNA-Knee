@@ -79,6 +79,19 @@ It is self-contained (the package is embedded) and always writes a valid
 After changing any code, regenerate both notebooks with `python scripts/build_notebook.py`.
 A test fails if the committed notebook is stale.
 
+## Kaggle CLI (push, run, submit from your machine)
+
+```bash
+pip install kaggle            # plus ~/.kaggle/kaggle.json from Kaggle → Settings → Create New Token
+python scripts/kaggle_cli.py train              # push + run training (GPU, Internet on), waits up to 12 h
+python scripts/kaggle_cli.py submit -m "v1"     # push + run submission notebook, then:
+# kaggle competitions submit -c rsna-knee-abnormality-detection -f submission.csv \
+#     -k <user>/rsna-knee-submission -v <version> -m "v1"
+```
+
+Before the first `train`, open the notebook on kaggle.com → Add-ons → Secrets
+and enable `ANTHROPIC_API_KEY` for it. The CLI cannot attach secrets.
+
 ## Tests
 
 ```bash

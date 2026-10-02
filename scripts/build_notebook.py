@@ -270,7 +270,7 @@ print(open(f"{WORK}/runs/{RUN_NAME}/metrics.json").read())
 
 def build_train() -> dict:
     files = sorted((SRC / "rsna_knee").rglob("*.py"))
-    files += [p for p in sorted((REPO / "scripts").glob("*.py")) if p.name != "build_notebook.py"]
+    files += [p for p in sorted((REPO / "scripts").glob("*.py")) if p.name not in ("build_notebook.py", "kaggle_cli.py")]
     files.append(REPO / "configs" / "kaggle_t4.yaml")
     cells = [_cell("markdown", TRAIN_INTRO), _cell("code", TRAIN_SETTINGS), _cell("code", TRAIN_SETUP)]
     cells += _writefile_cells("rsna_knee_repo", files, REPO)
