@@ -1,0 +1,28 @@
+2026-10-03 09:00:58  waiting for cache shards
+2026-10-03 09:01:06  GPU smoke test
+2026-10-03 09:01:11  smoke already on Kaggle (COMPLETE), adopting it
+2026-10-03 09:01:12  smoke ok: corpus 4407, gpus 2
+2026-10-03 09:01:12  rows already in EXPERIMENTS.md: ['#', 'm01', 'm02']
+2026-10-03 09:01:15  m01 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 09:01:17  m02 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 09:01:20  adopting m03 (RUNNING)
+2026-10-03 09:01:22  adopting m04 (RUNNING)
+2026-10-03 09:30:41  m03 finished: COMPLETE no gold predictions in kernel output (download may have failed)
+HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+config: {'N_FOLDS': '5', 'FOLDS': '[0]', 'RUN_PREFIX': '"ta0"'}
+2026-10-03 09:30:47  ta0: push rejected (attempt 1), retrying
+HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+config: {'N_FOLDS': '5', 'FOLDS': '[0]', 'RUN_PREFIX': '"ta0"'}
+HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+config: {'N_FOLDS': '5', 'FOLDS': '[0]', 'RUN_PREFIX': '"ta0"'}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-ta0
+config: {'N_FOLDS': '5', 'FOLDS': '[0]', 'RUN_PREFIX': '"ta0"'}
+2026-10-03 09:34:10  pushed ta0 {'N_FOLDS': '5', 'FOLDS': '[0]'}
+2026-10-03 09:55:59  m04 finished: COMPLETE no gold predictions in kernel output (download may have failed)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-ta1
+config: {'N_FOLDS': '5', 'FOLDS': '[1]', 'RUN_PREFIX': '"ta1"'}
+2026-10-03 09:56:05  pushed ta1 {'N_FOLDS': '5', 'FOLDS': '[1]'}
+2026-10-03 10:58:01  ta0 finished: COMPLETE no gold predictions in kernel output (download may have failed)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-ta2
+config: {'N_FOLDS': '5', 'FOLDS': '[2]', 'RUN_PREFIX': '"ta2"'}
+2026-10-03 10:58:11  pushed ta2 {'N_FOLDS': '5', 'FOLDS': '[2]'}

@@ -1,144 +1,107 @@
-"""Push the arm-A training kernel, one fold per kernel so folds run concurrently.
+"""Push one training experiment as a Kaggle GPU script kernel.
 
-Fold index is baked into a generated copy of train_armA.py because Kaggle script
-kernels take no runtime parameters.
+Kaggle script kernels take no runtime parameters, so config constants are baked
+into a generated copy of train_armA.py. Every --set must hit exactly one
+`NAME = ...` line or the push aborts -- a silently ignored override would make
+the experiment log lie about what was trained.
 
-  python tools/push_train_kernel.py --fold 0
-  python tools/push_train_kernel.py --folds 0 1 2 3 4
-  python tools/push_train_kernel.py --fold 0 --epochs 1 --smoke
+  python tools/push_train_kernel.py --name m01
+  python tools/push_train_kernel.py --name m02 --set LABELS_FILE='"blend5.csv"'
+  python tools/push_train_kernel.py --name smoke --smoke
 """
 import argparse
 import json
 import os
+import re
 import shutil
-import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from poll import kaggle  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "train", "train_armA.py")
 BUILD = os.path.join(HERE, "train", "_build")
-USER = "tejuuss"
+USER = "vaibhavsinghkaira"
 
 CACHE_KERNELS = ["{0}/rsna-knee-cache-shard-{1}".format(USER, i) for i in range(4)]
 DATASETS = [
-    "{0}/rsna-knee-opus-labels-v1".format(USER),
+    "{0}/rsna-knee-exp-labels".format(USER),
     "marwanmath/resnet-50-radimagenet-marwan",
 ]
+# one 10% proxy-val fold of the non-gold studies; gold is held out separately
+DEFAULTS = {"N_FOLDS": "10", "FOLDS": "[0]"}
 
 
-def render(folds, epochs, smoke, repaired=False, armb=False):
+def render(name, sets, smoke):
     code = open(SRC, encoding="utf-8").read()
-    code = code.replace("FOLDS = [0]", "FOLDS = {0}".format(list(folds)), 1)
-    if armb:
-        # arm B == arm A with ImageNet weights and a different init seed. See the
-        # ENCODER comment in train_armA.py for why arm B is rendered from this file
-        # instead of a separate script.
-        code = code.replace('ENCODER = "rad"', 'ENCODER = "imagenet"', 1)
-        code = code.replace("MODEL_SEED = None", "MODEL_SEED = 777", 1)
-        code = code.replace('RUN_PREFIX = "armA"', 'RUN_PREFIX = "armB"', 1)
-        for need in ('ENCODER = "imagenet"', "MODEL_SEED = 777", 'RUN_PREFIX = "armB"'):
-            if need not in code:
-                raise SystemExit("arm B render failed to apply: {0}".format(need))
-    if repaired:
-        code = code.replace('LABELS_FILE = "labels_v1_opus45.csv"',
-                            'LABELS_FILE = "labels_v2_repaired.csv"', 1)
-        if "labels_v2_repaired.csv" not in code:
-            raise SystemExit("failed to swap in the repaired labels file")
-    if epochs is not None:
-        code = code.replace("EPOCHS = 8", "EPOCHS = {0}".format(epochs), 1)
+    kv = dict(DEFAULTS)
+    kv["RUN_PREFIX"] = '"{0}"'.format(name)
+    kv.update(sets)
+    for k, v in kv.items():
+        pat = re.compile(r"^{0} = .*$".format(re.escape(k)), re.M)
+        if len(pat.findall(code)) != 1:
+            raise SystemExit("--set {0}: expected exactly one '{0} = ' line".format(k))
+        code = pat.sub(lambda m: "{0} = {1}".format(k, v), code, count=1)
     if smoke:
-        # tiny run purely to prove the pipeline end to end on real data
-        code = code.replace(
-            '    log("fold {0}: train {1}, val {2}".format(FOLD, len(tr_i), len(va_i)))',
-            "    tr_i, va_i = tr_i[:48], va_i[:24]\n"
-            "    log('SMOKE: truncated to train %d val %d' % (len(tr_i), len(va_i)))",
-            1)
-    return code
+        old = ('    log("fold {0}: train {1}, val {2}, gold held out {3}".format(\n'
+               '        FOLD, len(tr_i), len(va_i), len(gd_i)))')
+        if old not in code:
+            raise SystemExit("smoke hook not found")
+        code = code.replace(old, old + "\n    tr_i, va_i = tr_i[:48], va_i[:24]", 1)
+    return code, kv
 
 
-def push(folds, epochs, smoke, repaired=False, armb=False):
-    folds = list(folds)
-    if smoke:
-        slug, title = "rsna-knee-armA-smoke", "RSNA Knee ArmA Smoke"
-    elif len(folds) == 1:
-        slug = "rsna-knee-armA-f{0}".format(folds[0])
-        title = "RSNA Knee ArmA F{0}".format(folds[0])
-    else:
-        tag = "".join(str(f) for f in folds)
-        slug = "rsna-knee-armA-f{0}".format(tag)
-        title = "RSNA Knee ArmA F{0}".format(tag)
-    if repaired:
-        # distinct slug so the repaired run never overwrites the v1 checkpoints,
-        # which are still the baseline we have to beat
-        slug = slug + "-rep"
-        title = title + " Repaired"
-    if armb:
-        slug = slug.replace("armA", "armB")
-        title = title.replace("ArmA", "ArmB")
-    d = os.path.join(BUILD, slug)
+def push(name, sets, smoke, gpu=True, account=USER):
+    """Push as `account`. Cache kernels and the labels dataset always come from
+    USER (shared view-only with the teammate), whoever runs the experiment."""
+    slug = "rsna-knee-exp-{0}".format(name.lower())
+    d = os.path.join(BUILD, account, slug)
     if os.path.isdir(d):
         shutil.rmtree(d)
     os.makedirs(d, exist_ok=True)
-
+    code, kv = render(name, sets, smoke)
     with open(os.path.join(d, "train_armA.py"), "w", encoding="utf-8") as fh:
-        fh.write(render(folds, epochs, smoke, repaired, armb))
-
+        fh.write(code)
     meta = {
-        "id": "{0}/{1}".format(USER, slug),
-        "title": title,
+        "id": "{0}/{1}".format(account, slug),
+        # slug derives from the title on Kaggle, so keep them in lockstep
+        "title": slug,
         "code_file": "train_armA.py",
         "language": "python",
         "kernel_type": "script",
         "is_private": True,
-        "enable_gpu": True,
+        "enable_gpu": gpu,
         "enable_tpu": False,
-        # arm B downloads torchvision ImageNet weights, so it needs internet. The
-        # RadImageNet arm does not (weights come from an attached dataset), and the
-        # submission kernel must stay offline regardless.
-        "enable_internet": bool(armb),
+        # RadImageNet weights are an attached dataset; every other encoder (torchvision
+        # ImageNet, timm) downloads its pretrained weights, so it needs internet
+        "enable_internet": kv.get("ENCODER", '"rad"') != '"rad"',
         "dataset_sources": DATASETS,
         "competition_sources": [],
         "kernel_sources": CACHE_KERNELS,
     }
     with open(os.path.join(d, "kernel-metadata.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=2)
-
-    env = dict(os.environ)
-    env["KAGGLE_CONFIG_DIR"] = HERE
-    p = subprocess.run(["kaggle", "kernels", "push", "-p", d],
-                       capture_output=True, text=True, shell=True, env=env)
-    out = ((p.stdout or "") + (p.stderr or "")).strip()
+    out = kaggle("kernels", "push", "-p", d, timeout=300, account=account).strip()
     print(out[-500:])
+    print("account:", account, "config:", kv)
     # the CLI exits 0 even when the push is rejected (e.g. "Maximum batch GPU
     # session count of 2 reached"), so trust the message, not the return code
-    ok = ("successfully pushed" in out) and ("error" not in out.lower())
-    return ok, slug
+    return ("successfully pushed" in out) and ("error" not in out.lower()), slug
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fold", type=int)
-    ap.add_argument("--folds", type=int, nargs="+",
-                    help="train these folds SEQUENTIALLY in ONE kernel")
-    ap.add_argument("--separate", action="store_true",
-                    help="with --folds, push one kernel per fold instead")
-    ap.add_argument("--epochs", type=int)
+    ap.add_argument("--name", required=True, help="experiment id, e.g. m01")
+    ap.add_argument("--set", nargs="*", default=[], help="NAME=VALUE (python literal)")
     ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--repaired", action="store_true",
-                    help="train on labels_v2_repaired.csv instead of v1")
-    ap.add_argument("--armb", action="store_true",
-                    help="ImageNet weights + seed 777 (the decorrelated arm)")
+    ap.add_argument("--account", default=USER, help="Kaggle account that runs it")
     a = ap.parse_args()
-
-    if a.folds and not a.separate:
-        ok, slug = push(a.folds, a.epochs, a.smoke, a.repaired, a.armb)
-        print("folds {0} -> {1}: {2}".format(
-            a.folds, slug, "pushed" if ok else "FAILED"))
-        return
-
-    folds = a.folds if a.folds else [a.fold if a.fold is not None else 0]
-    for f in folds:
-        ok, slug = push([f], a.epochs, a.smoke, a.repaired, a.armb)
-        print("fold {0} -> {1}: {2}".format(f, slug, "pushed" if ok else "FAILED"))
+    sets = dict(s.split("=", 1) for s in a.set)
+    if a.smoke:
+        sets.setdefault("EPOCHS", "1")
+    ok, slug = push(a.name, sets, a.smoke, account=a.account)
+    print("{0}: {1}".format(slug, "pushed" if ok else "FAILED"))
 
 
 if __name__ == "__main__":

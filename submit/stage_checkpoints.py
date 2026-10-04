@@ -67,7 +67,7 @@ def main():
     meta = os.path.join(OUT, "dataset-metadata.json")
     with open(meta, "w", encoding="utf-8") as fh:
         fh.write('{\n  "title": "RSNA Knee Arm Checkpoints",\n'
-                 '  "id": "tejuuss/rsna-knee-arm-ckpts",\n'
+                 '  "id": "vaibhavsinghkaira/rsna-knee-arm-ckpts",\n'
                  '  "licenses": [{"name": "other"}]\n}\n')
     print()
     print("{0} checkpoints, {1:.0f} MB -> {2}".format(

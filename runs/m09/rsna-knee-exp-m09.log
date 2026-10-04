@@ -1,0 +1,21 @@
+[{"stream_name":"stdout","time":7.467143779,"data":"[    0.1s] shard 0: 1102 studies, fill 80.8%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.508027447,"data":"[    0.2s] shard 1: 1102 studies, fill 80.5%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.545299773,"data":"[    0.2s] shard 2: 1102 studies, fill 80.7%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.6321616070000005,"data":"[    0.3s] shard 3: 1101 studies, fill 80.7%, shape (1101, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.632191328,"data":"[    0.3s] corpus: 4407 studies total\n"}
+,{"stream_name":"stdout","time":7.681913267,"data":"[    0.4s] labelled studies present in cache: 4407\n"}
+,{"stream_name":"stdout","time":7.68574403,"data":"[    0.4s] gold studies available: 58\n"}
+,{"stream_name":"stdout","time":7.685768274,"data":"[    0.4s] \n"}
+,{"stream_name":"stdout","time":7.685773299,"data":"[    0.4s] ################ FOLD 0 ################\n"}
+,{"stream_name":"stdout","time":7.687967503,"data":"[    0.4s] fold 0: train 3914, val 435, gold held out 58\n"}
+,{"stream_name":"stdout","time":18.938268912,"data":"[   11.6s] timm encoder efficientnet_b3.ra2_in1k: 10696232 params, 1536-d features\n"}
+,{"stream_name":"stdout","time":19.273616791,"data":"[   11.9s] DataParallel over 2 GPUs\n"}
+,{"stream_name":"stdout","time":920.946489133,"data":"[  913.6s] ep0 200/1957 loss 0.6173\n"}
+,{"stream_name":"stderr","time":1832.124304459,"data":"Killed\n"}
+,{"stream_name":"stderr","time":1837.252970867,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1837.253012432,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1837.530880451,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1837.530906874,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1838.845798435,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1839.838039486,"data":"[NbConvertApp] Writing 385919 bytes to __results__.html\n"}
+]

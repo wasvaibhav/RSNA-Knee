@@ -17,7 +17,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-USER = "tejuuss"
+USER = "vaibhavsinghkaira"
 LOGP = os.path.join(HERE, "work", "handoff.log")
 
 
@@ -31,7 +31,6 @@ def say(msg):
 
 def kag(args):
     env = dict(os.environ)
-    env["KAGGLE_CONFIG_DIR"] = HERE
     p = subprocess.run(["kaggle"] + args, capture_output=True, text=True,
                        shell=True, env=env)
     return ((p.stdout or "") + (p.stderr or "")).strip()

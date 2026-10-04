@@ -22,7 +22,7 @@ import subprocess
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(HERE, "submit", "_push")
-USER = "tejuuss"
+USER = "vaibhavsinghkaira"
 
 # verbatim from the 0.940 run
 DATASETS = [
@@ -40,7 +40,7 @@ DATASETS = [
     "prvsiyan/rsna-knee-v52-radimagenet-heads-20260812",
     "pilkwang/rsna-knee-weights",
     # ours
-    "tejuuss/rsna-knee-arm-ckpts",
+    "vaibhavsinghkaira/rsna-knee-arm-ckpts",
 ]
 KERNEL_SOURCES = ["sofiaanjenje/rsna-knee-e11-train",
                   "sofiaanjenje/rsna-knee-e13-train"]
@@ -111,7 +111,6 @@ def main():
         json.dump(meta, fh, indent=2)
 
     env = dict(os.environ)
-    env["KAGGLE_CONFIG_DIR"] = HERE
     p = subprocess.run(["kaggle", "kernels", "push", "-p", d],
                        capture_output=True, text=True, shell=True, env=env)
     out = ((p.stdout or "") + (p.stderr or "")).strip()

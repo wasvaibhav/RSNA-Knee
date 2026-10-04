@@ -1,0 +1,18 @@
+[
+  {"name": "fx1", "account": "vaibhavsinghkaira", "cache": "256",
+   "sets": {"ENCODER": "\"rad\"", "IMG": "224"},
+   "model": "frozen RadImageNet R50 @224 + attention head",
+   "labels": "opus45_v1", "change": "fast head on frozen RadImageNet features"},
+  {"name": "fx4", "account": "vaibhavsinghkaira", "cache": "320",
+   "sets": {"ENCODER": "\"timm:vit_base_patch14_dinov2.lvd142m\"", "IMG": "280"},
+   "model": "frozen DINOv2-B/14 @280 + attention head",
+   "labels": "opus45_v1", "change": "fast head on frozen DINOv2-B features, 280 px"},
+  {"name": "fx2", "account": "busypersonn", "cache": "256",
+   "sets": {"ENCODER": "\"timm:vit_base_patch14_dinov2.lvd142m\"", "IMG": "224"},
+   "model": "frozen DINOv2-B/14 @224 + attention head",
+   "labels": "opus45_v1", "change": "fast head on frozen DINOv2-B features"},
+  {"name": "fx3", "account": "busypersonn", "cache": "256",
+   "sets": {"ENCODER": "\"timm:vit_small_patch14_dinov2.lvd142m\"", "IMG": "224"},
+   "model": "frozen DINOv2-S/14 @224 + attention head",
+   "labels": "opus45_v1", "change": "fast head on frozen DINOv2-S features"}
+]

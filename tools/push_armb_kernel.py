@@ -16,7 +16,7 @@ import subprocess
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "train", "train_armB.py")
 BUILD = os.path.join(HERE, "train", "_build")
-USER = "tejuuss"
+USER = "vaibhavsinghkaira"
 
 CACHE_KERNELS = ["{0}/rsna-knee-cache-shard-{1}".format(USER, i) for i in range(4)]
 DATASETS = [
@@ -74,7 +74,6 @@ def push(folds, epochs, smoke):
         json.dump(meta, fh, indent=2)
 
     env = dict(os.environ)
-    env["KAGGLE_CONFIG_DIR"] = HERE
     p = subprocess.run(["kaggle", "kernels", "push", "-p", d],
                        capture_output=True, text=True, shell=True, env=env)
     out = ((p.stdout or "") + (p.stderr or "")).strip()

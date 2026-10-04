@@ -1,0 +1,39 @@
+2026-10-04 08:38:08  batch: ['m06', 'm07', 'm08', 'm09'] (already written: [])
+2026-10-04 08:38:10  adopting m06 (RUNNING) on vaibhavsinghkaira
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-m07
+account: vaibhavsinghkaira config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m07"', 'ENCODER': '"timm:convnext_tiny.fb_in22k_ft_in1k"'}
+2026-10-04 08:38:18  pushed m07 on vaibhavsinghkaira {'ENCODER': '"timm:convnext_tiny.fb_in22k_ft_in1k"'}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/busypersonn/rsna-knee-exp-m08
+account: busypersonn config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m08"', 'ENCODER': '"timm:vit_small_patch14_dinov2.lvd142m"', 'LR': '1e-4'}
+2026-10-04 08:38:29  pushed m08 on busypersonn {'ENCODER': '"timm:vit_small_patch14_dinov2.lvd142m"', 'LR': '1e-4'}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/busypersonn/rsna-knee-exp-m09
+account: busypersonn config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m09"', 'ENCODER': '"timm:efficientnet_b3.ra2_in1k"'}
+2026-10-04 08:38:39  pushed m09 on busypersonn {'ENCODER': '"timm:efficientnet_b3.ra2_in1k"'}
+2026-10-04 08:50:16  m06 finished: COMPLETE ok
+2026-10-04 08:50:35  M06: gold 0.8844 -0.0103 (CI -0.0299 to +0.0079, not measurable)
+2026-10-04 09:09:52  m09: download attempt 1 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:10:55  m09: download attempt 2 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:11:57  m09: download attempt 3 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:13:02  m09: download attempt 4 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:14:05  m09: download attempt 5 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:15:08  m09: download attempt 6 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:16:11  m09: download attempt 7 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:17:14  m09: download attempt 8 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:18:18  m09: download attempt 9 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:19:22  m09: download attempt 10 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m09\rsna-knee-exp-m09.log
+2026-10-04 09:20:22  m09 finished: ERROR no gold predictions in kernel output (download may have failed)
+2026-10-04 09:50:02  m08 finished: COMPLETE ok
+2026-10-04 09:50:24  M08: gold 0.7648 -0.1300 (CI -0.1767 to -0.0810, measurable)
+2026-10-04 09:55:37  m07: download attempt 1 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 09:56:39  m07: download attempt 2 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 09:57:40  m07: download attempt 3 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 09:58:42  m07: download attempt 4 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 09:59:45  m07: download attempt 5 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 10:00:47  m07: download attempt 6 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 10:01:49  m07: download attempt 7 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 10:02:51  m07: download attempt 8 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 10:03:52  m07: download attempt 9 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 10:04:54  m07: download attempt 10 incomplete: Kernel log downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m07\rsna-knee-exp-m07.log
+2026-10-04 10:05:54  m07 finished: ERROR no gold predictions in kernel output (download may have failed)
+2026-10-04 10:05:54  BATCH DONE
+2026-10-04 10:05:54  elapsed 88 min

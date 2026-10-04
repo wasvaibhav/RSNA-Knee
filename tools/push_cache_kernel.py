@@ -10,20 +10,26 @@ baked into a generated copy of build_cache.py before each push.
 import argparse
 import json
 import os
-import re
 import shutil
-import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from poll import kaggle  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(HERE, "cache", "build_cache.py")
 BUILD = os.path.join(HERE, "cache", "_build")
-USER = "tejuuss"
+USER = "vaibhavsinghkaira"
 COMP = "rsna-knee-abnormality-detection"
 
 
-def render(shard, n_shards, threads=8):
+def render(shard, n_shards, threads=8, size=256):
     code = open(SRC, encoding="utf-8").read()
+    if size != 256:
+        # stored resolution; training crops IMG out of it (256->224, 320->288)
+        if code.count("SIZE = 256\n") != 1:
+            raise SystemExit("could not find the single 'SIZE = 256' line to override")
+        code = code.replace("SIZE = 256\n", "SIZE = {0}\n".format(size), 1)
     code = code.replace(
         'SHARD = int(os.environ.get("RSNA_SHARD", "0"))',
         "SHARD = {0}".format(shard))
@@ -36,14 +42,14 @@ def render(shard, n_shards, threads=8):
     return code
 
 
-def push(shard, n_shards, slug, title, enable_gpu=False):
+def push(shard, n_shards, slug, title, enable_gpu=False, size=256):
     d = os.path.join(BUILD, slug)
     if os.path.isdir(d):
         shutil.rmtree(d)
     os.makedirs(d, exist_ok=True)
 
     with open(os.path.join(d, "build_cache.py"), "w", encoding="utf-8") as fh:
-        fh.write(render(shard, n_shards))
+        fh.write(render(shard, n_shards, size=size))
 
     meta = {
         "id": "{0}/{1}".format(USER, slug),
@@ -62,13 +68,10 @@ def push(shard, n_shards, slug, title, enable_gpu=False):
     with open(os.path.join(d, "kernel-metadata.json"), "w", encoding="utf-8") as fh:
         json.dump(meta, fh, indent=2)
 
-    env = dict(os.environ)
-    env["KAGGLE_CONFIG_DIR"] = HERE
-    p = subprocess.run(["kaggle", "kernels", "push", "-p", d],
-                       capture_output=True, text=True, shell=True, env=env)
-    out = (p.stdout or "") + (p.stderr or "")
-    print(out.strip()[-400:])
-    return p.returncode == 0
+    out = kaggle("kernels", "push", "-p", d, timeout=300).strip()
+    print(out[-400:])
+    # the CLI exits 0 even when a push is rejected, so trust the message
+    return "successfully pushed" in out and "error" not in out.lower()
 
 
 def main():
@@ -77,6 +80,7 @@ def main():
     ap.add_argument("--shard", type=int)
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--n", type=int, default=6)
+    ap.add_argument("--size", type=int, default=256, help="stored px (320 for 288 training)")
     a = ap.parse_args()
 
     if a.smoke:
@@ -90,9 +94,12 @@ def main():
     for s in targets:
         if s is None:
             sys.exit("need --shard or --all")
+        tag = "" if a.size == 256 else str(a.size)
+        # Kaggle derives the slug from the title: "RSNA Knee Cache320 Shard 0"
+        # -> rsna-knee-cache320-shard-0, next to the untouched 256 px set
         ok = push(s, a.n,
-                  "rsna-knee-cache-s{0}".format(s),
-                  "RSNA Knee Cache Shard {0}".format(s))
+                  "rsna-knee-cache{0}-s{1}".format(tag, s),
+                  "RSNA Knee Cache{0} Shard {1}".format(tag, s), size=a.size)
         print("shard {0}: {1}".format(s, "pushed" if ok else "FAILED"))
 
 

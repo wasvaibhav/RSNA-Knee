@@ -64,12 +64,19 @@ CACHE_DIRS = None      # resolved by search; layout differs across Kaggle envs
 # Decorrelation retained: pretraining source (ImageNet vs RadImageNet) and init
 # seed. Given up versus the original design: the pooling and normalisation axes.
 # That is a smaller decorrelation delta, but it is one that actually runs.
-ENCODER = "rad"          # "rad" | "imagenet"
+ENCODER = "rad"          # "rad" | "imagenet" | "timm:<timm model name>"
 MODEL_SEED = None        # None -> use SEED; arm B sets 777
 RUN_PREFIX = "armA"      # output filename prefix; arm B sets "armB"
 IMNET_MEAN, IMNET_STD = 0.449, 0.226
 
 LABELS_FILE = "labels_v1_opus45.csv"
+# Experiment protocol (EXPERIMENTS.md): the 58 gold studies are never trained on,
+# are scored every epoch, and the FINAL epoch is the checkpoint -- gold never
+# picks an epoch, so gold AUC stays an honest held-out number.
+GOLD_HOLDOUT = True
+# 2.5D input (960.md P2.1): feed each sampled slice with its two neighbours as the
+# RGB channels instead of one grayscale slice copied 3x. Same compute per image.
+INPUT_25D = False
 
 N_CACHE_SHARDS = 4
 OUT = "/kaggle/working"
@@ -160,14 +167,20 @@ class DS(torch.utils.data.Dataset):
             sel = np.sort(np.random.choice(CACHE_SLICES, TRAIN_SLICES, replace=False))
         else:
             sel = np.linspace(0, CACHE_SLICES - 1, TRAIN_SLICES).round().astype(int)
-        vol = vol[:, sel]
+        if INPUT_25D:
+            # 2.5D: each sampled slice brings its two cache neighbours as the 3
+            # input channels -> (6, S, 3, H, W); the end slices repeat at the edges
+            nb = np.clip(np.stack([sel - 1, sel, sel + 1], axis=1), 0, CACHE_SLICES - 1)
+            vol = vol[:, nb]
+        else:
+            vol = vol[:, sel]
 
         if self.train:
             m = CACHE_SIZE - IMG
             oy, ox = np.random.randint(0, m + 1), np.random.randint(0, m + 1)
         else:
             oy = ox = (CACHE_SIZE - IMG) // 2
-        vol = vol[:, :, oy:oy + IMG, ox:ox + IMG]
+        vol = vol[..., oy:oy + IMG, ox:ox + IMG]
 
         x = torch.from_numpy(np.ascontiguousarray(vol)).float()
         if self.train:
@@ -203,6 +216,28 @@ class RadEncoder(nn.Module):
 
     def forward(self, x):
         return self.backbone(x).mean(dim=(2, 3))     # (N, 2048)
+
+
+class TimmEncoder(nn.Module):
+    """Any timm backbone as a pooled-feature trunk (960.md: stronger encoders).
+
+    num_classes=0 makes timm return pooled features (CNNs: global average; ViTs:
+    the CLS token). DINOv2 is pretrained at 518 px, so it is built at IMG and timm
+    resamples its position embedding. At inference the same class is rebuilt with
+    pretrained=False and the checkpoint supplies every weight.
+    """
+
+    def __init__(self, name, pretrained):
+        super().__init__()
+        import timm
+        kw = {"num_classes": 0}
+        if "dinov2" in name:
+            kw["img_size"] = IMG
+        self.backbone = timm.create_model(name, pretrained=pretrained, **kw)
+        self.out_dim = self.backbone.num_features
+
+    def forward(self, x):
+        return self.backbone(x)                       # (N, out_dim)
 
 
 def normalize_(x):
@@ -257,6 +292,11 @@ def load_encoder():
         return load_radimagenet()
     if ENCODER == "imagenet":
         return load_imagenet_resnet50()
+    if ENCODER.startswith("timm:"):
+        enc = TimmEncoder(ENCODER[5:], pretrained=True)
+        log("timm encoder {0}: {1} params, {2}-d features".format(
+            ENCODER[5:], sum(q.numel() for q in enc.parameters()), enc.out_dim))
+        return enc
     raise SystemExit("unknown ENCODER {0!r}".format(ENCODER))
 
 
@@ -285,16 +325,22 @@ class Net(nn.Module):
     def __init__(self):
         super().__init__()
         self.enc = load_encoder()
-        d = 2048
+        d = getattr(self.enc, "out_dim", 2048)       # ResNet50 trunks are 2048
         self.slice_pool = Attn(d)
         self.slot_pool = Attn(d)
         self.head = nn.Sequential(
             nn.LayerNorm(d), nn.Dropout(0.2), nn.Linear(d, N_LAB))
 
     def forward(self, x, pres):
-        # x (B, 6, S, H, W) already scaled to [-1, 1]
-        B, SL, S, H, W = x.shape
-        x = x.reshape(B * SL * S, 1, H, W).expand(-1, 3, -1, -1)
+        # x (B, 6, S, H, W) grayscale, or (B, 6, S, 3, H, W) 2.5D (neighbour
+        # slices as channels); shape-driven so the spliced inference copy needs
+        # no extra flag and old grayscale checkpoints behave exactly as before
+        B, SL, S = x.shape[:3]
+        H, W = x.shape[-2:]
+        if x.dim() == 6:
+            x = x.reshape(B * SL * S, 3, H, W)
+        else:
+            x = x.reshape(B * SL * S, 1, H, W).expand(-1, 3, -1, -1)
         f = self.enc(x)                             # (B*6*S, 2048)
         f = f.reshape(B, SL, S, -1)
         f = self.slice_pool(f.reshape(B * SL, S, -1)).reshape(B, SL, -1)
@@ -380,6 +426,16 @@ def main():
     log("DONE folds {0}".format(folds))
 
 
+def predict(model, loader, dev):
+    out = []
+    with torch.no_grad():
+        for x, pres, t in loader:
+            x, pres = x.to(dev), pres.to(dev)
+            with torch.amp.autocast("cuda", enabled=(dev == "cuda")):
+                out.append(torch.sigmoid(model(x, pres)).float().cpu().numpy())
+    return np.concatenate(out) if out else np.zeros((0, N_LAB), np.float32)
+
+
 def run_fold(FOLD, corpus, lab, y, uids, has_gold, ygold):
     # MODEL_SEED controls initialisation only. The fold split below MUST stay on
     # SEED so arm A and arm B validate on exactly the same studies -- otherwise
@@ -387,19 +443,27 @@ def run_fold(FOLD, corpus, lab, y, uids, has_gold, ygold):
     torch.manual_seed((MODEL_SEED if MODEL_SEED is not None else SEED) + FOLD)
     np.random.seed((MODEL_SEED if MODEL_SEED is not None else SEED) + FOLD)
 
+    pool = np.where(~has_gold)[0] if GOLD_HOLDOUT else np.arange(len(uids))
     rng = np.random.RandomState(SEED)
-    fold_id = rng.permutation(len(uids)) % N_FOLDS
-    tr_i = np.where(fold_id != FOLD)[0]
-    va_i = np.where(fold_id == FOLD)[0]
-    log("fold {0}: train {1}, val {2}".format(FOLD, len(tr_i), len(va_i)))
+    fold_id = rng.permutation(len(pool)) % N_FOLDS
+    tr_i = pool[fold_id != FOLD]
+    va_i = pool[fold_id == FOLD]
+    gd_i = np.where(has_gold)[0] if GOLD_HOLDOUT else np.array([], int)
+    assert not set(tr_i) & set(gd_i), "gold leaked into training"
+    log("fold {0}: train {1}, val {2}, gold held out {3}".format(
+        FOLD, len(tr_i), len(va_i), len(gd_i)))
 
     dtr = DS(corpus, [uids[i] for i in tr_i], y[tr_i], True)
     dva = DS(corpus, [uids[i] for i in va_i], y[va_i], False)
+    dgd = DS(corpus, [uids[i] for i in gd_i], y[gd_i], False)
     ltr = torch.utils.data.DataLoader(
         dtr, batch_size=BATCH_STUDIES, shuffle=True, num_workers=2,
         pin_memory=True, drop_last=True, persistent_workers=False)
     lva = torch.utils.data.DataLoader(
         dva, batch_size=BATCH_STUDIES, shuffle=False, num_workers=2,
+        pin_memory=True, persistent_workers=False)
+    lgd = torch.utils.data.DataLoader(
+        dgd, batch_size=BATCH_STUDIES, shuffle=False, num_workers=2,
         pin_memory=True, persistent_workers=False)
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
@@ -445,13 +509,9 @@ def run_fold(FOLD, corpus, lab, y, uids, has_gold, ygold):
                     ep, bi + 1, len(ltr), run / max(seen, 1)))
 
         model.eval()
-        P = []
-        with torch.no_grad():
-            for x, pres, t in lva:
-                x, pres = x.to(dev), pres.to(dev)
-                with torch.amp.autocast("cuda", enabled=(dev == "cuda")):
-                    P.append(torch.sigmoid(model(x, pres)).float().cpu().numpy())
-        P = np.concatenate(P)
+
+        P = predict(model, lva, dev)
+        G = predict(model, lgd, dev)
 
         # validate against the SOFT extracted labels thresholded only for the
         # metric. This is a proxy: real selection uses gold + LB.
@@ -463,34 +523,35 @@ def run_fold(FOLD, corpus, lab, y, uids, has_gold, ygold):
         for j, nm in enumerate(LABELS):
             log("    {0:18s} {1:.4f}".format(nm, aucs[j]))
 
-        # honest-but-tiny gold signal on whatever gold rows are in this fold
-        if ygold is not None:
-            gmask = has_gold[va_i][:len(P)]
-            if gmask.sum() >= 8:
-                gv = ygold[va_i][:len(P)][gmask]
-                ga = [auc(gv[:, j], P[gmask][:, j]) for j in range(N_LAB)]
-                log("    [gold n={0}] macro {1:.4f}".format(
-                    int(gmask.sum()), float(np.nanmean(ga))))
+        # held-out gold: logged every epoch for transparency, never used to select
+        if ygold is not None and len(G):
+            gv = ygold[gd_i]
+            ga = [auc(gv[:, j], G[:, j]) for j in range(N_LAB)]
+            log("    [gold n={0}] macro {1:.4f}  ".format(len(G), float(np.nanmean(ga))) +
+                " ".join("{0}={1:.3f}".format(nm[:6], a) for nm, a in zip(LABELS, ga)))
 
-        if macro > best:
-            best, best_oof = macro, P
-            torch.save({
-                "model": (model.module if hasattr(model, "module") else model).state_dict(),
-                "fold": FOLD, "epoch": ep, "macro": macro,
-                "labels": LABELS, "img": IMG, "slices": TRAIN_SLICES,
-            }, os.path.join(OUT, "{0}_fold{1}.pt".format(RUN_PREFIX, FOLD)))
-            log("saved checkpoint (best {0:.4f})".format(best))
+    # final epoch is the checkpoint (see GOLD_HOLDOUT note in config)
+    best, best_oof = macro, P
+    torch.save({
+        "model": (model.module if hasattr(model, "module") else model).state_dict(),
+        "fold": FOLD, "epoch": EPOCHS - 1, "macro": macro,
+        "labels": LABELS, "img": IMG, "slices": TRAIN_SLICES, "input_25d": INPUT_25D, "encoder": ENCODER,
+    }, os.path.join(OUT, "{0}_fold{1}.pt".format(RUN_PREFIX, FOLD)))
 
     oof = pd.DataFrame(best_oof, columns=LABELS)
     oof.insert(0, "STUDY_UID", [uids[i] for i in va_i][:len(best_oof)])
     oof.to_csv(os.path.join(OUT, "{0}_oof_fold{1}.csv".format(RUN_PREFIX, FOLD)),
                index=False)
-    log("DONE fold {0}: best macro AUC {1:.4f}".format(FOLD, best))
+    gold = pd.DataFrame(G, columns=LABELS)
+    gold.insert(0, "STUDY_UID", [uids[i] for i in gd_i][:len(G)])
+    gold.to_csv(os.path.join(OUT, "{0}_gold_fold{1}.csv".format(RUN_PREFIX, FOLD)),
+                index=False)
+    log("DONE fold {0}: final-epoch proxy macro AUC {1:.4f}".format(FOLD, best))
 
     # second layer of defence behind subprocess isolation: release the big objects
     # explicitly so a same-process multi-fold run also stays bounded
     import gc
-    del ltr, lva, dtr, dva, model, opt, sched, scaler
+    del ltr, lva, lgd, dtr, dva, dgd, model, opt, sched, scaler
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()

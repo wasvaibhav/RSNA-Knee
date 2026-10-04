@@ -63,3 +63,15 @@ venv/
 *.log
 src_check.txt
 submission_status.log
+
+# ---------------------------------------------------------------- experiments (Oct 2026)
+# Kaggle kernel logs of our runs are the evidence behind EXPERIMENTS.md: keep them
+!runs/**/*.log
+# checkpoints: backed up to backups/ckpts and the private Kaggle dataset
+# vaibhavsinghkaira/rsna-knee-ckpt-backup (see backups/README.md), never in git
+runs/**/*.pt
+backups/ckpts/
+# competition data (not ours to redistribute) and re-downloadable third-party labels
+comp/
+ext_labels/
+train/_build_fast/

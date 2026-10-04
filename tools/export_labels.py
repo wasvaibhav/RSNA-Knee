@@ -66,7 +66,7 @@ def main():
 
     meta = {
         "title": "RSNA Knee Opus Labels v1",
-        "id": "tejuuss/rsna-knee-opus-labels-v1",
+        "id": "vaibhavsinghkaira/rsna-knee-opus-labels-v1",
         "licenses": [{"name": "other"}],
     }
     import json

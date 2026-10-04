@@ -5,7 +5,7 @@
 
   # GPU test of the blend path, with our checkpoints attached
   python tools/push_probe_kernel.py submit/test_blend.py rsna-knee-blend-test \\
-      --gpu --dataset tejuuss/rsna-knee-arm-ckpts
+      --gpu --dataset vaibhavsinghkaira/rsna-knee-arm-ckpts
 
 The submission kernel is offline, so this is offline too -- if it needs the network
 to load a checkpoint, that is a bug worth finding here rather than in a submission.
@@ -18,7 +18,7 @@ import subprocess
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(HERE, "train", "_build")
-USER = "tejuuss"
+USER = "vaibhavsinghkaira"
 COMP = "rsna-knee-abnormality-detection"
 
 
@@ -62,7 +62,6 @@ def main():
         json.dump(meta, fh, indent=2)
 
     env = dict(os.environ)
-    env["KAGGLE_CONFIG_DIR"] = HERE
     p = subprocess.run(["kaggle", "kernels", "push", "-p", d],
                        capture_output=True, text=True, shell=True, env=env)
     out = ((p.stdout or "") + (p.stderr or "")).strip()
