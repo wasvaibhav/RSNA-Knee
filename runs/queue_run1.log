@@ -1,0 +1,16 @@
+2026-10-03 02:02:39  waiting for cache shards
+2026-10-03 02:02:48  GPU smoke test
+2026-10-03 02:02:49  smoke already on Kaggle (COMPLETE), adopting it
+2026-10-03 02:03:15  smoke ok: corpus 4407, gpus 2
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-m01
+config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m01"'}
+2026-10-03 02:03:20  pushed m01 {}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-m02
+config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m02"', 'LABELS_FILE': '"blend5.csv"'}
+2026-10-03 02:03:25  pushed m02 {'LABELS_FILE': '"blend5.csv"'}
+2026-10-03 07:54:23  m01 finished: COMPLETE no gold predictions in kernel output
+HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m03"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}
+2026-10-03 07:54:26  m03: push rejected (attempt 1), retrying
+HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/kernels.KernelsApiService/SaveKernel (Caused by NameResolutionError("HTTPSConnection(host='api.kaggle.com', port=443): Failed to resolve 'api.kaggle.com' ([Errno 11001] getaddrinfo failed)"))
+config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"m03"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}

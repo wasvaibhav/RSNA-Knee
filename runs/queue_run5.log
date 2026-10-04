@@ -1,0 +1,32 @@
+2026-10-03 14:30:52  waiting for cache shards
+2026-10-03 14:31:01  GPU smoke test
+2026-10-03 14:31:02  smoke already on Kaggle (COMPLETE), adopting it
+2026-10-03 14:31:08  smoke ok: corpus 4407, gpus 2
+2026-10-03 14:31:08  rows already in EXPERIMENTS.md: ['#', 'm01', 'm02']
+2026-10-03 14:31:12  m01 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:31:24  m02 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:31:30  m03 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:31:37  m04 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:31:43  ta0 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:31:48  ta1 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:31:57  ta2 already finished on Kaggle (COMPLETE), harvesting
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-ta3
+config: {'N_FOLDS': '5', 'FOLDS': '[3]', 'RUN_PREFIX': '"ta3"'}
+2026-10-03 14:32:06  pushed ta3 {'N_FOLDS': '5', 'FOLDS': '[3]'}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-ta4
+config: {'N_FOLDS': '5', 'FOLDS': '[4]', 'RUN_PREFIX': '"ta4"'}
+2026-10-03 14:32:11  pushed ta4 {'N_FOLDS': '5', 'FOLDS': '[4]'}
+2026-10-03 14:33:33  M03: gold 0.8768 -0.0179 (CI -0.0450 to +0.0094, not measurable)
+2026-10-03 14:33:54  M04: gold 0.8916 -0.0031 (CI -0.0201 to +0.0135, not measurable)
+2026-10-03 15:58:26  ta4 finished: COMPLETE ok
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-tb0
+config: {'N_FOLDS': '5', 'FOLDS': '[0]', 'RUN_PREFIX': '"tb0"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}
+2026-10-03 15:58:32  pushed tb0 {'ENCODER': '"imagenet"', 'MODEL_SEED': '777', 'N_FOLDS': '5', 'FOLDS': '[0]'}
+2026-10-03 17:03:43  ta3 finished: COMPLETE ok
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-tb1
+config: {'N_FOLDS': '5', 'FOLDS': '[1]', 'RUN_PREFIX': '"tb1"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}
+2026-10-03 17:03:50  pushed tb1 {'ENCODER': '"imagenet"', 'MODEL_SEED': '777', 'N_FOLDS': '5', 'FOLDS': '[1]'}
+2026-10-03 17:10:19  tb0 finished: COMPLETE ok
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-tb2
+config: {'N_FOLDS': '5', 'FOLDS': '[2]', 'RUN_PREFIX': '"tb2"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}
+2026-10-03 17:10:26  pushed tb2 {'ENCODER': '"imagenet"', 'MODEL_SEED': '777', 'N_FOLDS': '5', 'FOLDS': '[2]'}

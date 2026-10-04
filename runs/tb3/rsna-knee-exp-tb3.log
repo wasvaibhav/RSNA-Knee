@@ -1,0 +1,201 @@
+[{"stream_name":"stdout","time":10.293369616,"data":"[    0.1s] shard 0: 1102 studies, fill 80.8%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":10.335533494,"data":"[    0.1s] shard 1: 1102 studies, fill 80.5%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":10.394015481,"data":"[    0.2s] shard 2: 1102 studies, fill 80.7%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":10.438578504,"data":"[    0.2s] shard 3: 1101 studies, fill 80.7%, shape (1101, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":10.438608668,"data":"[    0.2s] corpus: 4407 studies total\n"}
+,{"stream_name":"stdout","time":10.515854285,"data":"[    0.3s] labelled studies present in cache: 4407\n"}
+,{"stream_name":"stdout","time":10.521112526,"data":"[    0.3s] gold studies available: 58\n"}
+,{"stream_name":"stdout","time":10.521136596,"data":"[    0.3s] \n"}
+,{"stream_name":"stdout","time":10.521141628,"data":"[    0.3s] ################ FOLD 3 ################\n"}
+,{"stream_name":"stdout","time":10.523878058,"data":"[    0.3s] fold 3: train 3479, val 870, gold held out 58\n"}
+,{"stream_name":"stdout","time":17.693241895,"data":"Downloading: \"https://download.pytorch.org/models/resnet50-11ad3fa6.pth\" to /root/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth\n"}
+,{"stream_name":"stderr","time":18.307975392,"data":"\r  0%|          | 0.00/97.8M [00:00\u003c?, ?B/s]\r 19%|█▊        | 18.1M/97.8M [00:00\u003c00:00, 190MB/s]\r 38%|███▊      | 37.0M/97.8M [00:00\u003c00:00, 195MB/s]\r 57%|█████▋    | 55.8M/97.8M [00:00\u003c00:00, 195MB/s]\r 76%|███████▋  | 74.8M/97.8M [00:00\u003c00:00, 197MB/s]\r 96%|█████████▌| 93.9M/97.8M [00:00\u003c00:00, 198MB/s]\r100%|██████████| 97.8M/97.8M [00:00\u003c00:00, 196MB/s]\n"}
+,{"stream_name":"stdout","time":18.440552055,"data":"[    8.2s] ImageNet ResNet50 loaded strict; 23508032 params\n"}
+,{"stream_name":"stdout","time":18.79741462,"data":"[    8.6s] DataParallel over 2 GPUs\n"}
+,{"stream_name":"stderr","time":23.735414061,"data":"/kaggle/src/script.py:462: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":23.735452202,"data":"  sched.step()\n"}
+,{"stream_name":"stdout","time":73.531330778,"data":"[   63.3s] ep0 200/1739 loss 0.5677\n"}
+,{"stream_name":"stdout","time":125.5545013,"data":"[  115.4s] ep0 400/1739 loss 0.5220\n"}
+,{"stream_name":"stdout","time":177.756067187,"data":"[  167.6s] ep0 600/1739 loss 0.5087\n"}
+,{"stream_name":"stdout","time":230.344667997,"data":"[  220.1s] ep0 800/1739 loss 0.5002\n"}
+,{"stream_name":"stdout","time":282.269900199,"data":"[  272.1s] ep0 1000/1739 loss 0.4948\n"}
+,{"stream_name":"stdout","time":333.840220071,"data":"[  323.6s] ep0 1200/1739 loss 0.4884\n"}
+,{"stream_name":"stdout","time":385.42600374,"data":"[  375.2s] ep0 1400/1739 loss 0.4840\n"}
+,{"stream_name":"stdout","time":436.90469275,"data":"[  426.7s] ep0 1600/1739 loss 0.4801\n"}
+,{"stream_name":"stdout","time":538.673360831,"data":"[  528.5s] ep0 loss 0.4768 val macro AUC 0.7696\n"}
+,{"stream_name":"stdout","time":538.673440159,"data":"[  528.5s]     ACL                0.7195\n"}
+,{"stream_name":"stdout","time":538.673445068,"data":"[  528.5s]     MCL                0.6821\n"}
+,{"stream_name":"stdout","time":538.673448345,"data":"[  528.5s]     Medial Meniscus    0.7244\n"}
+,{"stream_name":"stdout","time":538.673461617,"data":"[  528.5s]     Lateral Meniscus   0.6761\n"}
+,{"stream_name":"stdout","time":538.673464239,"data":"[  528.5s]     Medial OA          0.7843\n"}
+,{"stream_name":"stdout","time":538.673466598,"data":"[  528.5s]     Lateral OA         0.7838\n"}
+,{"stream_name":"stdout","time":538.673468945,"data":"[  528.5s]     PF OA              0.7599\n"}
+,{"stream_name":"stdout","time":538.67347194,"data":"[  528.5s]     Effusion           0.9205\n"}
+,{"stream_name":"stdout","time":538.673491972,"data":"[  528.5s]     Synovitis          0.8674\n"}
+,{"stream_name":"stdout","time":538.673500009,"data":"[  528.5s]     Baker's            0.8521\n"}
+,{"stream_name":"stdout","time":538.673504203,"data":"[  528.5s]     Contusion          0.7217\n"}
+,{"stream_name":"stdout","time":538.673508474,"data":"[  528.5s]     Fracture           0.7434\n"}
+,{"stream_name":"stdout","time":538.675921411,"data":"[  528.5s]     [gold n=58] macro 0.7201  ACL=0.660 MCL=0.630 Medial=0.713 Latera=0.649 Medial=0.713 Latera=0.727 PF OA=0.703 Effusi=0.975 Synovi=0.734 Baker'=0.826 Contus=0.603 Fractu=0.706\n"}
+,{"stream_name":"stdout","time":590.086601071,"data":"[  579.9s] ep1 200/1739 loss 0.4474\n"}
+,{"stream_name":"stdout","time":641.36408297,"data":"[  631.2s] ep1 400/1739 loss 0.4341\n"}
+,{"stream_name":"stdout","time":692.59885673,"data":"[  682.4s] ep1 600/1739 loss 0.4315\n"}
+,{"stream_name":"stdout","time":743.856815382,"data":"[  733.7s] ep1 800/1739 loss 0.4312\n"}
+,{"stream_name":"stdout","time":795.357818442,"data":"[  785.2s] ep1 1000/1739 loss 0.4327\n"}
+,{"stream_name":"stdout","time":846.539125355,"data":"[  836.3s] ep1 1200/1739 loss 0.4324\n"}
+,{"stream_name":"stdout","time":897.926668197,"data":"[  887.7s] ep1 1400/1739 loss 0.4307\n"}
+,{"stream_name":"stdout","time":949.228513655,"data":"[  939.0s] ep1 1600/1739 loss 0.4298\n"}
+,{"stream_name":"stdout","time":1051.977482735,"data":"[ 1041.8s] ep1 loss 0.4285 val macro AUC 0.8320\n"}
+,{"stream_name":"stdout","time":1051.977644136,"data":"[ 1041.8s]     ACL                0.8276\n"}
+,{"stream_name":"stdout","time":1051.977652435,"data":"[ 1041.8s]     MCL                0.8015\n"}
+,{"stream_name":"stdout","time":1051.977655547,"data":"[ 1041.8s]     Medial Meniscus    0.8480\n"}
+,{"stream_name":"stdout","time":1051.977658432,"data":"[ 1041.8s]     Lateral Meniscus   0.7116\n"}
+,{"stream_name":"stdout","time":1051.977661313,"data":"[ 1041.8s]     Medial OA          0.8580\n"}
+,{"stream_name":"stdout","time":1051.977664023,"data":"[ 1041.8s]     Lateral OA         0.7903\n"}
+,{"stream_name":"stdout","time":1051.977666786,"data":"[ 1041.8s]     PF OA              0.7740\n"}
+,{"stream_name":"stdout","time":1051.977669485,"data":"[ 1041.8s]     Effusion           0.9139\n"}
+,{"stream_name":"stdout","time":1051.977672242,"data":"[ 1041.8s]     Synovitis          0.8643\n"}
+,{"stream_name":"stdout","time":1051.977674983,"data":"[ 1041.8s]     Baker's            0.9000\n"}
+,{"stream_name":"stdout","time":1051.977681542,"data":"[ 1041.8s]     Contusion          0.8029\n"}
+,{"stream_name":"stdout","time":1051.97769446,"data":"[ 1041.8s]     Fracture           0.8920\n"}
+,{"stream_name":"stdout","time":1051.979818632,"data":"[ 1041.8s]     [gold n=58] macro 0.8036  ACL=0.737 MCL=0.651 Medial=0.812 Latera=0.733 Medial=0.863 Latera=0.687 PF OA=0.824 Effusi=0.953 Synovi=0.759 Baker'=0.901 Contus=0.843 Fractu=0.881\n"}
+,{"stream_name":"stdout","time":1104.384048387,"data":"[ 1094.2s] ep2 200/1739 loss 0.4001\n"}
+,{"stream_name":"stdout","time":1156.192378204,"data":"[ 1146.0s] ep2 400/1739 loss 0.3995\n"}
+,{"stream_name":"stdout","time":1207.693278191,"data":"[ 1197.5s] ep2 600/1739 loss 0.4046\n"}
+,{"stream_name":"stdout","time":1259.874888183,"data":"[ 1249.7s] ep2 800/1739 loss 0.4042\n"}
+,{"stream_name":"stdout","time":1311.414594507,"data":"[ 1301.2s] ep2 1000/1739 loss 0.4038\n"}
+,{"stream_name":"stdout","time":1362.807215141,"data":"[ 1352.6s] ep2 1200/1739 loss 0.4044\n"}
+,{"stream_name":"stdout","time":1413.986969893,"data":"[ 1403.8s] ep2 1400/1739 loss 0.4052\n"}
+,{"stream_name":"stdout","time":1465.701362152,"data":"[ 1455.5s] ep2 1600/1739 loss 0.4038\n"}
+,{"stream_name":"stdout","time":1562.381610019,"data":"[ 1552.2s] ep2 loss 0.4028 val macro AUC 0.8684\n"}
+,{"stream_name":"stdout","time":1562.381652683,"data":"[ 1552.2s]     ACL                0.9162\n"}
+,{"stream_name":"stdout","time":1562.381657431,"data":"[ 1552.2s]     MCL                0.8257\n"}
+,{"stream_name":"stdout","time":1562.381660551,"data":"[ 1552.2s]     Medial Meniscus    0.8672\n"}
+,{"stream_name":"stdout","time":1562.381664276,"data":"[ 1552.2s]     Lateral Meniscus   0.8030\n"}
+,{"stream_name":"stdout","time":1562.381667287,"data":"[ 1552.2s]     Medial OA          0.8775\n"}
+,{"stream_name":"stdout","time":1562.381670227,"data":"[ 1552.2s]     Lateral OA         0.8542\n"}
+,{"stream_name":"stdout","time":1562.381673627,"data":"[ 1552.2s]     PF OA              0.8155\n"}
+,{"stream_name":"stdout","time":1562.381676659,"data":"[ 1552.2s]     Effusion           0.9227\n"}
+,{"stream_name":"stdout","time":1562.381679658,"data":"[ 1552.2s]     Synovitis          0.8776\n"}
+,{"stream_name":"stdout","time":1562.381682591,"data":"[ 1552.2s]     Baker's            0.9192\n"}
+,{"stream_name":"stdout","time":1562.381694321,"data":"[ 1552.2s]     Contusion          0.8488\n"}
+,{"stream_name":"stdout","time":1562.381697685,"data":"[ 1552.2s]     Fracture           0.8932\n"}
+,{"stream_name":"stdout","time":1562.383958952,"data":"[ 1552.2s]     [gold n=58] macro 0.8804  ACL=0.917 MCL=0.814 Medial=0.882 Latera=0.770 Medial=0.974 Latera=0.872 PF OA=0.840 Effusi=0.984 Synovi=0.783 Baker'=0.877 Contus=0.945 Fractu=0.906\n"}
+,{"stream_name":"stdout","time":1614.318205581,"data":"[ 1604.1s] ep3 200/1739 loss 0.3943\n"}
+,{"stream_name":"stdout","time":1666.15100508,"data":"[ 1656.0s] ep3 400/1739 loss 0.3829\n"}
+,{"stream_name":"stdout","time":1717.843390236,"data":"[ 1707.6s] ep3 600/1739 loss 0.3847\n"}
+,{"stream_name":"stdout","time":1769.000759146,"data":"[ 1758.8s] ep3 800/1739 loss 0.3837\n"}
+,{"stream_name":"stdout","time":1820.122836726,"data":"[ 1809.9s] ep3 1000/1739 loss 0.3834\n"}
+,{"stream_name":"stdout","time":1871.620434783,"data":"[ 1861.4s] ep3 1200/1739 loss 0.3802\n"}
+,{"stream_name":"stdout","time":1922.818260445,"data":"[ 1912.6s] ep3 1400/1739 loss 0.3790\n"}
+,{"stream_name":"stdout","time":1974.103726485,"data":"[ 1963.9s] ep3 1600/1739 loss 0.3813\n"}
+,{"stream_name":"stdout","time":2072.162727105,"data":"[ 2062.0s] ep3 loss 0.3814 val macro AUC 0.8817\n"}
+,{"stream_name":"stdout","time":2072.162766525,"data":"[ 2062.0s]     ACL                0.9350\n"}
+,{"stream_name":"stdout","time":2072.162772573,"data":"[ 2062.0s]     MCL                0.8591\n"}
+,{"stream_name":"stdout","time":2072.162777249,"data":"[ 2062.0s]     Medial Meniscus    0.8979\n"}
+,{"stream_name":"stdout","time":2072.162800253,"data":"[ 2062.0s]     Lateral Meniscus   0.8553\n"}
+,{"stream_name":"stdout","time":2072.162804,"data":"[ 2062.0s]     Medial OA          0.8912\n"}
+,{"stream_name":"stdout","time":2072.162822919,"data":"[ 2062.0s]     Lateral OA         0.8524\n"}
+,{"stream_name":"stdout","time":2072.162828149,"data":"[ 2062.0s]     PF OA              0.8289\n"}
+,{"stream_name":"stdout","time":2072.162833145,"data":"[ 2062.0s]     Effusion           0.9226\n"}
+,{"stream_name":"stdout","time":2072.162848765,"data":"[ 2062.0s]     Synovitis          0.8901\n"}
+,{"stream_name":"stdout","time":2072.162856845,"data":"[ 2062.0s]     Baker's            0.9057\n"}
+,{"stream_name":"stdout","time":2072.162866343,"data":"[ 2062.0s]     Contusion          0.8570\n"}
+,{"stream_name":"stdout","time":2072.162868981,"data":"[ 2062.0s]     Fracture           0.8854\n"}
+,{"stream_name":"stdout","time":2072.165343028,"data":"[ 2062.0s]     [gold n=58] macro 0.8843  ACL=0.964 MCL=0.807 Medial=0.938 Latera=0.804 Medial=0.967 Latera=0.865 PF OA=0.811 Effusi=0.964 Synovi=0.790 Baker'=0.882 Contus=0.920 Fractu=0.899\n"}
+,{"stream_name":"stdout","time":2124.658405801,"data":"[ 2114.5s] ep4 200/1739 loss 0.3664\n"}
+,{"stream_name":"stdout","time":2175.798788085,"data":"[ 2165.6s] ep4 400/1739 loss 0.3633\n"}
+,{"stream_name":"stdout","time":2227.437110122,"data":"[ 2217.2s] ep4 600/1739 loss 0.3637\n"}
+,{"stream_name":"stdout","time":2278.792329415,"data":"[ 2268.6s] ep4 800/1739 loss 0.3655\n"}
+,{"stream_name":"stdout","time":2330.407735236,"data":"[ 2320.2s] ep4 1000/1739 loss 0.3661\n"}
+,{"stream_name":"stdout","time":2381.449853321,"data":"[ 2371.3s] ep4 1200/1739 loss 0.3647\n"}
+,{"stream_name":"stdout","time":2433.195790217,"data":"[ 2423.0s] ep4 1400/1739 loss 0.3636\n"}
+,{"stream_name":"stdout","time":2484.887211002,"data":"[ 2474.7s] ep4 1600/1739 loss 0.3637\n"}
+,{"stream_name":"stdout","time":2586.311831112,"data":"[ 2576.1s] ep4 loss 0.3639 val macro AUC 0.8859\n"}
+,{"stream_name":"stdout","time":2586.31186961,"data":"[ 2576.1s]     ACL                0.9445\n"}
+,{"stream_name":"stdout","time":2586.311874119,"data":"[ 2576.1s]     MCL                0.8760\n"}
+,{"stream_name":"stdout","time":2586.31187724,"data":"[ 2576.1s]     Medial Meniscus    0.8999\n"}
+,{"stream_name":"stdout","time":2586.311880243,"data":"[ 2576.1s]     Lateral Meniscus   0.8709\n"}
+,{"stream_name":"stdout","time":2586.31188327,"data":"[ 2576.1s]     Medial OA          0.8915\n"}
+,{"stream_name":"stdout","time":2586.311886158,"data":"[ 2576.1s]     Lateral OA         0.8216\n"}
+,{"stream_name":"stdout","time":2586.311889043,"data":"[ 2576.1s]     PF OA              0.8453\n"}
+,{"stream_name":"stdout","time":2586.311891936,"data":"[ 2576.1s]     Effusion           0.9197\n"}
+,{"stream_name":"stdout","time":2586.31189499,"data":"[ 2576.1s]     Synovitis          0.8923\n"}
+,{"stream_name":"stdout","time":2586.311898103,"data":"[ 2576.1s]     Baker's            0.9230\n"}
+,{"stream_name":"stdout","time":2586.311915484,"data":"[ 2576.1s]     Contusion          0.8519\n"}
+,{"stream_name":"stdout","time":2586.311931262,"data":"[ 2576.1s]     Fracture           0.8941\n"}
+,{"stream_name":"stdout","time":2586.314381389,"data":"[ 2576.1s]     [gold n=58] macro 0.8930  ACL=0.972 MCL=0.859 Medial=0.925 Latera=0.826 Medial=0.946 Latera=0.867 PF OA=0.892 Effusi=0.960 Synovi=0.769 Baker'=0.880 Contus=0.928 Fractu=0.890\n"}
+,{"stream_name":"stdout","time":2638.793500072,"data":"[ 2628.6s] ep5 200/1739 loss 0.3459\n"}
+,{"stream_name":"stdout","time":2690.582310755,"data":"[ 2680.4s] ep5 400/1739 loss 0.3522\n"}
+,{"stream_name":"stdout","time":2742.848278545,"data":"[ 2732.7s] ep5 600/1739 loss 0.3551\n"}
+,{"stream_name":"stdout","time":2794.192835506,"data":"[ 2784.0s] ep5 800/1739 loss 0.3515\n"}
+,{"stream_name":"stdout","time":2845.667024303,"data":"[ 2835.5s] ep5 1000/1739 loss 0.3507\n"}
+,{"stream_name":"stdout","time":2896.787529744,"data":"[ 2886.6s] ep5 1200/1739 loss 0.3510\n"}
+,{"stream_name":"stdout","time":2948.209733441,"data":"[ 2938.0s] ep5 1400/1739 loss 0.3514\n"}
+,{"stream_name":"stdout","time":3000.073198015,"data":"[ 2989.9s] ep5 1600/1739 loss 0.3499\n"}
+,{"stream_name":"stdout","time":3105.185494269,"data":"[ 3095.0s] ep5 loss 0.3495 val macro AUC 0.8918\n"}
+,{"stream_name":"stdout","time":3105.185532736,"data":"[ 3095.0s]     ACL                0.9418\n"}
+,{"stream_name":"stdout","time":3105.185538822,"data":"[ 3095.0s]     MCL                0.8698\n"}
+,{"stream_name":"stdout","time":3105.185543776,"data":"[ 3095.0s]     Medial Meniscus    0.9023\n"}
+,{"stream_name":"stdout","time":3105.185548145,"data":"[ 3095.0s]     Lateral Meniscus   0.8761\n"}
+,{"stream_name":"stdout","time":3105.185556623,"data":"[ 3095.0s]     Medial OA          0.8920\n"}
+,{"stream_name":"stdout","time":3105.185559609,"data":"[ 3095.0s]     Lateral OA         0.8493\n"}
+,{"stream_name":"stdout","time":3105.185562449,"data":"[ 3095.0s]     PF OA              0.8668\n"}
+,{"stream_name":"stdout","time":3105.185565297,"data":"[ 3095.0s]     Effusion           0.9161\n"}
+,{"stream_name":"stdout","time":3105.185568135,"data":"[ 3095.0s]     Synovitis          0.8987\n"}
+,{"stream_name":"stdout","time":3105.185571012,"data":"[ 3095.0s]     Baker's            0.9280\n"}
+,{"stream_name":"stdout","time":3105.185573726,"data":"[ 3095.0s]     Contusion          0.8601\n"}
+,{"stream_name":"stdout","time":3105.185578483,"data":"[ 3095.0s]     Fracture           0.9007\n"}
+,{"stream_name":"stdout","time":3105.187888266,"data":"[ 3095.0s]     [gold n=58] macro 0.8859  ACL=0.977 MCL=0.819 Medial=0.942 Latera=0.832 Medial=0.952 Latera=0.818 PF OA=0.866 Effusi=0.955 Synovi=0.771 Baker'=0.859 Contus=0.922 Fractu=0.918\n"}
+,{"stream_name":"stdout","time":3157.808670815,"data":"[ 3147.6s] ep6 200/1739 loss 0.3280\n"}
+,{"stream_name":"stdout","time":3210.211972405,"data":"[ 3200.0s] ep6 400/1739 loss 0.3321\n"}
+,{"stream_name":"stdout","time":3262.611757369,"data":"[ 3252.4s] ep6 600/1739 loss 0.3357\n"}
+,{"stream_name":"stdout","time":3314.732836967,"data":"[ 3304.5s] ep6 800/1739 loss 0.3353\n"}
+,{"stream_name":"stdout","time":3367.430064437,"data":"[ 3357.2s] ep6 1000/1739 loss 0.3356\n"}
+,{"stream_name":"stdout","time":3419.56975998,"data":"[ 3409.4s] ep6 1200/1739 loss 0.3357\n"}
+,{"stream_name":"stdout","time":3472.058572138,"data":"[ 3461.9s] ep6 1400/1739 loss 0.3358\n"}
+,{"stream_name":"stdout","time":3524.375495555,"data":"[ 3514.2s] ep6 1600/1739 loss 0.3360\n"}
+,{"stream_name":"stdout","time":3637.93628191,"data":"[ 3627.7s] ep6 loss 0.3359 val macro AUC 0.8932\n"}
+,{"stream_name":"stdout","time":3637.940975753,"data":"[ 3627.7s]     ACL                0.9438\n"}
+,{"stream_name":"stdout","time":3637.940991942,"data":"[ 3627.7s]     MCL                0.8813\n"}
+,{"stream_name":"stdout","time":3637.941016456,"data":"[ 3627.7s]     Medial Meniscus    0.9025\n"}
+,{"stream_name":"stdout","time":3637.941022083,"data":"[ 3627.7s]     Lateral Meniscus   0.8802\n"}
+,{"stream_name":"stdout","time":3637.941026764,"data":"[ 3627.7s]     Medial OA          0.8901\n"}
+,{"stream_name":"stdout","time":3637.941031407,"data":"[ 3627.7s]     Lateral OA         0.8421\n"}
+,{"stream_name":"stdout","time":3637.941035798,"data":"[ 3627.7s]     PF OA              0.8720\n"}
+,{"stream_name":"stdout","time":3637.941047123,"data":"[ 3627.7s]     Effusion           0.9192\n"}
+,{"stream_name":"stdout","time":3637.941052018,"data":"[ 3627.7s]     Synovitis          0.9007\n"}
+,{"stream_name":"stdout","time":3637.941057071,"data":"[ 3627.7s]     Baker's            0.9226\n"}
+,{"stream_name":"stdout","time":3637.94106215,"data":"[ 3627.7s]     Contusion          0.8591\n"}
+,{"stream_name":"stdout","time":3637.941066975,"data":"[ 3627.7s]     Fracture           0.9042\n"}
+,{"stream_name":"stdout","time":3637.941071745,"data":"[ 3627.7s]     [gold n=58] macro 0.8854  ACL=0.969 MCL=0.821 Medial=0.935 Latera=0.827 Medial=0.943 Latera=0.822 PF OA=0.867 Effusi=0.960 Synovi=0.797 Baker'=0.866 Contus=0.924 Fractu=0.893\n"}
+,{"stream_name":"stdout","time":3691.169702565,"data":"[ 3681.0s] ep7 200/1739 loss 0.3272\n"}
+,{"stream_name":"stdout","time":3743.376858777,"data":"[ 3733.2s] ep7 400/1739 loss 0.3322\n"}
+,{"stream_name":"stdout","time":3795.566558949,"data":"[ 3785.4s] ep7 600/1739 loss 0.3270\n"}
+,{"stream_name":"stdout","time":3848.647016731,"data":"[ 3838.4s] ep7 800/1739 loss 0.3257\n"}
+,{"stream_name":"stdout","time":3901.322753222,"data":"[ 3891.1s] ep7 1000/1739 loss 0.3261\n"}
+,{"stream_name":"stdout","time":3953.964110363,"data":"[ 3943.8s] ep7 1200/1739 loss 0.3264\n"}
+,{"stream_name":"stdout","time":4006.614773381,"data":"[ 3996.4s] ep7 1400/1739 loss 0.3268\n"}
+,{"stream_name":"stdout","time":4059.040840062,"data":"[ 4048.8s] ep7 1600/1739 loss 0.3268\n"}
+,{"stream_name":"stdout","time":4191.381403175,"data":"[ 4181.2s] ep7 loss 0.3271 val macro AUC 0.8923\n"}
+,{"stream_name":"stdout","time":4191.38144483,"data":"[ 4181.2s]     ACL                0.9397\n"}
+,{"stream_name":"stdout","time":4191.381451255,"data":"[ 4181.2s]     MCL                0.8721\n"}
+,{"stream_name":"stdout","time":4191.381506597,"data":"[ 4181.2s]     Medial Meniscus    0.9022\n"}
+,{"stream_name":"stdout","time":4191.381532188,"data":"[ 4181.2s]     Lateral Meniscus   0.8748\n"}
+,{"stream_name":"stdout","time":4191.381539822,"data":"[ 4181.2s]     Medial OA          0.8877\n"}
+,{"stream_name":"stdout","time":4191.381545762,"data":"[ 4181.2s]     Lateral OA         0.8422\n"}
+,{"stream_name":"stdout","time":4191.38155039,"data":"[ 4181.2s]     PF OA              0.8767\n"}
+,{"stream_name":"stdout","time":4191.381555138,"data":"[ 4181.2s]     Effusion           0.9177\n"}
+,{"stream_name":"stdout","time":4191.381560432,"data":"[ 4181.2s]     Synovitis          0.8986\n"}
+,{"stream_name":"stdout","time":4191.381567986,"data":"[ 4181.2s]     Baker's            0.9229\n"}
+,{"stream_name":"stdout","time":4191.381576149,"data":"[ 4181.2s]     Contusion          0.8645\n"}
+,{"stream_name":"stdout","time":4191.381581716,"data":"[ 4181.2s]     Fracture           0.9090\n"}
+,{"stream_name":"stdout","time":4191.383879232,"data":"[ 4181.2s]     [gold n=58] macro 0.8847  ACL=0.964 MCL=0.825 Medial=0.922 Latera=0.830 Medial=0.946 Latera=0.807 PF OA=0.869 Effusi=0.961 Synovi=0.799 Baker'=0.862 Contus=0.930 Fractu=0.901\n"}
+,{"stream_name":"stdout","time":4191.648078398,"data":"[ 4181.5s] DONE fold 3: final-epoch proxy macro AUC 0.8923\n"}
+,{"stream_name":"stdout","time":4191.988647463,"data":"[ 4181.8s] DONE folds [3]\n"}
+,{"stream_name":"stderr","time":4202.637510433,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4202.637562422,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4203.00696088,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4203.006995568,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4204.1268464,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4205.256911436,"data":"[NbConvertApp] Writing 377918 bytes to __results__.html\n"}
+]

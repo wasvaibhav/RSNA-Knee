@@ -1,0 +1,14 @@
+[
+  {"name": "m06", "sets": {"INPUT_25D": "True"},
+   "model": "RadImageNet R50, 224px, 8 slices/slot, 8 ep, 2.5D",
+   "labels": "opus45_v1", "change": "input -> 2.5D (neighbour slices as RGB)"},
+  {"name": "m07", "sets": {"ENCODER": "\"timm:convnext_tiny.fb_in22k_ft_in1k\""},
+   "model": "ConvNeXt-Tiny (in22k), 224px, 8 slices/slot, 8 ep",
+   "labels": "opus45_v1", "change": "encoder -> ConvNeXt-Tiny"},
+  {"name": "m08", "sets": {"ENCODER": "\"timm:vit_small_patch14_dinov2.lvd142m\"", "LR": "1e-4"},
+   "model": "DINOv2-Small, 224px, 8 slices/slot, 8 ep, LR 1e-4",
+   "labels": "opus45_v1", "change": "encoder -> DINOv2-S (+ LR 1e-4)"},
+  {"name": "m09", "sets": {"ENCODER": "\"timm:efficientnet_b3.ra2_in1k\""},
+   "model": "EfficientNet-B3, 224px, 8 slices/slot, 8 ep",
+   "labels": "opus45_v1", "change": "encoder -> EfficientNet-B3"}
+]

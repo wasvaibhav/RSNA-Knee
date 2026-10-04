@@ -1,0 +1,38 @@
+{
+  "id": "vaibhavsinghkaira/rsna-knee-sub-2",
+  "id_no": 137029333,
+  "title": "rsna-knee-sub-2",
+  "code_file": "rsna-knee-sub-2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "marwanmath/resnet-50-radimagenet-marwan"
+  ],
+  "kernel_sources": [
+    "vaibhavsinghkaira/rsna-knee-exp-ta0",
+    "vaibhavsinghkaira/rsna-knee-exp-ta1",
+    "vaibhavsinghkaira/rsna-knee-exp-ta2",
+    "vaibhavsinghkaira/rsna-knee-exp-ta3",
+    "vaibhavsinghkaira/rsna-knee-exp-ta4",
+    "vaibhavsinghkaira/rsna-knee-exp-tb0",
+    "vaibhavsinghkaira/rsna-knee-exp-tb1",
+    "vaibhavsinghkaira/rsna-knee-exp-tb2",
+    "vaibhavsinghkaira/rsna-knee-exp-tb3",
+    "vaibhavsinghkaira/rsna-knee-exp-tb4",
+    "vaibhavsinghkaira/rsna-knee-exp-s1",
+    "vaibhavsinghkaira/rsna-knee-fx1"
+  ],
+  "competition_sources": [
+    "rsna-knee-abnormality-detection"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "machine_shape": "NvidiaTeslaT4"
+}

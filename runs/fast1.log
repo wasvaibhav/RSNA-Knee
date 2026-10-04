@@ -1,0 +1,15 @@
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-fx1
+account: vaibhavsinghkaira cache: 256 config: {'RUN_PREFIX': '"fx1"', 'ENCODER': '"rad"', 'IMG': '224'}
+2026-10-04 15:30:16  pushed fx1 on vaibhavsinghkaira
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-fx4
+account: vaibhavsinghkaira cache: 320 config: {'RUN_PREFIX': '"fx4"', 'ENCODER': '"timm:vit_base_patch14_dinov2.lvd142m"', 'IMG': '280'}
+2026-10-04 15:30:23  pushed fx4 on vaibhavsinghkaira
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/busypersonn/rsna-knee-fx2
+account: busypersonn cache: 256 config: {'RUN_PREFIX': '"fx2"', 'ENCODER': '"timm:vit_base_patch14_dinov2.lvd142m"', 'IMG': '224'}
+2026-10-04 15:30:30  pushed fx2 on busypersonn
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/busypersonn/rsna-knee-fx3
+account: busypersonn cache: 256 config: {'RUN_PREFIX': '"fx3"', 'ENCODER': '"timm:vit_small_patch14_dinov2.lvd142m"', 'IMG': '224'}
+2026-10-04 15:30:40  pushed fx3 on busypersonn
+2026-10-04 15:40:56  FX3: gold 0.7973 vs M01 -0.0974 (CI -0.1401 to -0.0580, measurable); vs TA -0.0965 (CI -0.1361 to -0.0609, measurable)
+2026-10-04 15:42:35  FX1: gold 0.8910 vs M01 -0.0037 (CI -0.0350 to +0.0255, not measurable); vs TA -0.0027 (CI -0.0284 to +0.0228, not measurable)
+2026-10-04 16:00:36  FX2: gold 0.7861 vs M01 -0.1086 (CI -0.1487 to -0.0679, measurable); vs TA -0.1076 (CI -0.1427 to -0.0712, measurable)

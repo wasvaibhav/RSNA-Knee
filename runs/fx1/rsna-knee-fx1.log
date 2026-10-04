@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":11.259874788,"data":"[    0.0s] extracting with rad on 2 GPU(s), IMG 224\n"}
+,{"stream_name":"stdout","time":25.003252991,"data":"[   11.7s] shard 1: 12/5323 slots, 116 img/s, RSS 1.21 GB\n"}
+,{"stream_name":"stdout","time":25.003289622,"data":"[   11.6s] shard 0: 12/5343 slots, 113 img/s, RSS 1.21 GB\n"}
+,{"stream_name":"stdout","time":216.238389452,"data":"[  202.9s] shard 1: 4812/5323 slots, 399 img/s, RSS 6.46 GB\n"}
+,{"stream_name":"stdout","time":220.401635363,"data":"[  207.0s] shard 0: 4812/5343 slots, 391 img/s, RSS 6.46 GB\n"}
+,{"stream_name":"stdout","time":237.03536682,"data":"[  223.7s] shard 1 done: 5323 slots in 214s\n"}
+,{"stream_name":"stdout","time":237.592404472,"data":"[  224.2s] shard 3: 12/5334 slots, 415 img/s, RSS 1.23 GB\n"}
+,{"stream_name":"stdout","time":242.304077953,"data":"[  228.9s] shard 0 done: 5343 slots in 219s\n"}
+,{"stream_name":"stdout","time":242.870308053,"data":"[  229.5s] shard 2: 12/5334 slots, 406 img/s, RSS 1.23 GB\n"}
+,{"stream_name":"stdout","time":427.746070681,"data":"[  414.4s] shard 3: 4812/5334 slots, 404 img/s, RSS 6.46 GB\n"}
+,{"stream_name":"stdout","time":436.540158108,"data":"[  423.2s] shard 2: 4812/5334 slots, 397 img/s, RSS 6.46 GB\n"}
+,{"stream_name":"stdout","time":448.55771174,"data":"[  435.2s] shard 3 done: 5334 slots in 211s\n"}
+,{"stream_name":"stdout","time":457.598638605,"data":"[  444.2s] shard 2 done: 5334 slots in 215s\n"}
+,{"stream_name":"stdout","time":458.609012804,"data":"[  447.4s] extraction done, RSS 0.59 GB\n"}
+,{"stream_name":"stdout","time":467.02253277,"data":"[  455.8s] features (4407, 6, 16, 2048) (1.73 GB fp16), RSS 2.29 GB\n"}
+,{"stream_name":"stdout","time":493.840837042,"data":"[  482.6s] fold 0: [gold n=58] macro 0.8824 (mean of 3 seeds)\n"}
+,{"stream_name":"stdout","time":518.046401182,"data":"[  506.8s] fold 1: [gold n=58] macro 0.8922 (mean of 3 seeds)\n"}
+,{"stream_name":"stdout","time":542.53241038,"data":"[  531.3s] fold 2: [gold n=58] macro 0.8854 (mean of 3 seeds)\n"}
+,{"stream_name":"stdout","time":567.197895482,"data":"[  556.0s] fold 3: [gold n=58] macro 0.8881 (mean of 3 seeds)\n"}
+,{"stream_name":"stdout","time":591.948999252,"data":"[  580.7s] fold 4: [gold n=58] macro 0.8866 (mean of 3 seeds)\n"}
+,{"stream_name":"stdout","time":591.972264067,"data":"[  580.7s] FOLD-ENSEMBLE gold macro 0.8910; per fold 0.8824, 0.8922, 0.8854, 0.8881, 0.8866\n"}
+,{"stream_name":"stdout","time":591.997607611,"data":"[  580.8s] DONE\n"}
+,{"stream_name":"stderr","time":595.041904482,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":595.041936235,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":595.343074959,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":595.343097429,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":596.16356658,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":597.278456004,"data":"[NbConvertApp] Writing 363930 bytes to __results__.html\n"}
+]

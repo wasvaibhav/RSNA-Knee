@@ -1,0 +1,43 @@
+2026-10-03 20:48:19  waiting for cache shards
+2026-10-03 20:48:27  GPU smoke test
+2026-10-03 20:48:29  smoke already on Kaggle (COMPLETE), adopting it
+2026-10-03 20:48:36  smoke ok: corpus 4407, gpus 2
+2026-10-03 20:48:36  rows already in EXPERIMENTS.md: ['#', 'm01', 'm02', 'm03', 'm04']
+2026-10-03 20:48:38  m01 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:48:45  m02 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:48:52  m03 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:48:59  m04 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:05  ta0 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:11  ta1 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:20  ta2 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:27  ta3 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:34  ta4 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:41  tb0 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:49  tb1 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 20:49:54  tb2 already finished on Kaggle (COMPLETE), harvesting
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-tb3
+config: {'N_FOLDS': '5', 'FOLDS': '[3]', 'RUN_PREFIX': '"tb3"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}
+2026-10-03 20:50:04  pushed tb3 {'ENCODER': '"imagenet"', 'MODEL_SEED': '777', 'N_FOLDS': '5', 'FOLDS': '[3]'}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-tb4
+config: {'N_FOLDS': '5', 'FOLDS': '[4]', 'RUN_PREFIX': '"tb4"', 'ENCODER': '"imagenet"', 'MODEL_SEED': '777'}
+2026-10-03 20:50:10  pushed tb4 {'ENCODER': '"imagenet"', 'MODEL_SEED': '777', 'N_FOLDS': '5', 'FOLDS': '[4]'}
+2026-10-03 22:00:38  tb3 finished: COMPLETE ok
+2026-10-03 22:09:59  tb4 finished: COMPLETE ok
+2026-10-03 22:10:02  E01: gold 0.9024 +0.0077 (CI -0.0045 to +0.0207, not measurable)
+2026-10-03 22:10:06  TA: gold 0.8938 -0.0010 (CI -0.0160 to +0.0145, not measurable)
+2026-10-03 22:10:10  TB: gold 0.9037 +0.0090 (CI -0.0140 to +0.0343, not measurable)
+2026-10-03 22:10:13  TAB: gold 0.9084 +0.0136 (CI -0.0027 to +0.0319, not measurable)
+2026-10-03 22:10:14  make_pseudo: pl_a.csv: 4407 rows; mean |change| 0.0110; cells changed >0.05: 7.0% |    per finding mean |change|: ACL=0.003, MCL=0.003, Medial M=0.004, Lateral =0.005, Medial O=0.011, Lateral =0.011, PF OA=0.013, Effusion=0.008, Synoviti=0.036, Baker's=0.015, Contusio=0.016, Fracture=0.008 | pl_b.csv: 4407 rows; mean |change| 0.0374; cells changed >0.05: 23.3% |    per finding mean |change|: ACL=0.033, MCL=0.019, Medial M=0.050, Lateral =0.044, Medial O=0.038, Lateral =0.032, PF OA=0.050, Effusion=0.046, Synoviti=0.034, Baker's=0.029, Contusio=0.050, Fracture=0.026 | silent (u) share of non-gold cells: 25.8%
+2026-10-03 22:10:35  dataset version: Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/vaibhavsinghkaira/rsna-knee-exp-labels
+2026-10-03 22:11:39  labels dataset version ready with pl_a.csv + pl_b.csv
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-s1
+config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"s1"', 'LABELS_FILE': '"pl_a.csv"'}
+2026-10-03 22:11:43  pushed s1 {'LABELS_FILE': '"pl_a.csv"'}
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/vaibhavsinghkaira/rsna-knee-exp-s2
+config: {'N_FOLDS': '10', 'FOLDS': '[0]', 'RUN_PREFIX': '"s2"', 'LABELS_FILE': '"pl_b.csv"'}
+2026-10-03 22:11:50  pushed s2 {'LABELS_FILE': '"pl_b.csv"'}
+2026-10-03 23:27:23  s2 finished: COMPLETE ok
+2026-10-03 23:27:26  S2: gold 0.8935 -0.0012 (CI -0.0086 to +0.0069, not measurable)
+2026-10-04 07:17:51  s1 finished: COMPLETE ok
+2026-10-04 07:18:01  S1: gold 0.8956 +0.0008 (CI -0.0062 to +0.0076, not measurable)
+2026-10-04 07:18:01  QUEUE FINISHED

@@ -1,0 +1,37 @@
+[{"stream_name":"stderr","time":5.443205334,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":5.443249816,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":6.222339614,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.222367982,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.222371117,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.222373542,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.787724002,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.787750892,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.787756502,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.787761289,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":15.181966252,"data":"[sub     0.6s] device cuda; resize backend cv2\n"}
+,{"stream_name":"stdout","time":31.334563409,"data":"[sub    16.7s] loaded 11 members\n"}
+,{"stream_name":"stdout","time":37.184691475,"data":"[sub    22.6s] predicted 3/3; per study decode 0.85s forward 1.09s\n"}
+,{"stream_name":"stdout","time":37.198788328,"data":"[sub    22.6s] wrote submission.csv: 3 rows, 3 predicted, 0 neutral\n"}
+,{"stream_name":"stdout","time":121.602070381,"data":"[sub   107.0s] predicted 58/58; per study decode 0.78s forward 0.67s\n"}
+,{"stream_name":"stdout","time":121.605944914,"data":"[sub   107.0s] GOLD via inference path: ensemble macro AUC 0.9077 on 58 studies\n"}
+,{"stream_name":"stdout","time":121.62883911,"data":"[sub   107.0s]   s1_fold0.pt: max |prob diff| 0.0001, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8956 vs now 0.8956\n"}
+,{"stream_name":"stdout","time":121.64172675,"data":"[sub   107.0s]   ta0_fold0.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8856 vs now 0.8856\n"}
+,{"stream_name":"stdout","time":121.653866143,"data":"[sub   107.0s]   ta1_fold1.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8708 vs now 0.8708\n"}
+,{"stream_name":"stdout","time":121.665906346,"data":"[sub   107.1s]   ta2_fold2.pt: max |prob diff| 0.0002, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8814 vs now 0.8814\n"}
+,{"stream_name":"stdout","time":121.677865364,"data":"[sub   107.1s]   ta3_fold3.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8875 vs now 0.8875\n"}
+,{"stream_name":"stdout","time":121.699312307,"data":"[sub   107.1s]   ta4_fold4.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8889 vs now 0.8889\n"}
+,{"stream_name":"stdout","time":121.712262213,"data":"[sub   107.1s]   tb0_fold0.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8765 vs now 0.8765\n"}
+,{"stream_name":"stdout","time":121.726034366,"data":"[sub   107.1s]   tb1_fold1.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.9024 vs now 0.9024\n"}
+,{"stream_name":"stdout","time":121.738830315,"data":"[sub   107.1s]   tb2_fold2.pt: max |prob diff| 0.0001, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8814 vs now 0.8814\n"}
+,{"stream_name":"stdout","time":121.750429055,"data":"[sub   107.1s]   tb3_fold3.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8847 vs now 0.8847\n"}
+,{"stream_name":"stdout","time":121.76413616,"data":"[sub   107.2s]   tb4_fold4.pt: max |prob diff| 0.0000, mean 0.0000, studies \u003e0.05: 0; gold AUC train-time 0.8886 vs now 0.8886\n"}
+,{"stream_name":"stdout","time":121.765819796,"data":"[sub   107.2s] GOLD CHECK worst max|diff| = 0.0002 (OK)\n"}
+,{"stream_name":"stderr","time":127.536336838,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":127.536380895,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":127.69270256,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":127.692726216,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":128.435383135,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":128.515868376,"data":"[NbConvertApp] Writing 26941 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":130.931967711,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":131.511548574,"data":"[NbConvertApp] Writing 385567 bytes to __results__.html\n"}
+]

@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":7.595456615,"data":"[    0.1s] shard 0: 1102 studies, fill 80.8%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.630868814,"data":"[    0.1s] shard 1: 1102 studies, fill 80.5%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.661822093,"data":"[    0.1s] shard 2: 1102 studies, fill 80.7%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.693404558,"data":"[    0.2s] shard 3: 1101 studies, fill 80.7%, shape (1101, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.693423866,"data":"[    0.2s] corpus: 4407 studies total\n"}
+,{"stream_name":"stdout","time":7.737970596,"data":"[    0.2s] labelled studies present in cache: 4407\n"}
+,{"stream_name":"stdout","time":7.741949787,"data":"[    0.2s] gold studies available: 58\n"}
+,{"stream_name":"stdout","time":7.741962691,"data":"[    0.2s] \n"}
+,{"stream_name":"stdout","time":7.74196546,"data":"[    0.2s] ################ FOLD 0 ################\n"}
+,{"stream_name":"stdout","time":7.744229767,"data":"[    0.2s] fold 0: train 3914, val 435, gold held out 58\n"}
+,{"stream_name":"stderr","time":18.101088481,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":23.492766422,"data":"[   16.0s] timm encoder convnext_tiny.fb_in22k_ft_in1k: 27820128 params, 768-d features\n"}
+,{"stream_name":"stdout","time":23.823320007,"data":"[   16.3s] DataParallel over 2 GPUs\n"}
+,{"stream_name":"stdout","time":1187.087879158,"data":"[ 1179.6s] ep0 200/1957 loss 0.5881\n"}
+,{"stream_name":"stdout","time":2372.537748023,"data":"[ 2365.0s] ep0 400/1957 loss 0.5372\n"}
+,{"stream_name":"stdout","time":3611.480754734,"data":"[ 3603.9s] ep0 600/1957 loss 0.5191\n"}
+,{"stream_name":"stderr","time":4279.405193935,"data":"Killed\n"}
+,{"stream_name":"stderr","time":4284.536060127,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4284.536087132,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4284.797274288,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4284.797298063,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4286.04151818,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4286.988991631,"data":"[NbConvertApp] Writing 385925 bytes to __results__.html\n"}
+]

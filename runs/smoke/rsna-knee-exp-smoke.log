@@ -1,0 +1,35 @@
+[{"stream_name":"stdout","time":7.641967645,"data":"[    0.1s] shard 0: 1102 studies, fill 80.8%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.6695529140000005,"data":"[    0.1s] shard 1: 1102 studies, fill 80.5%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.723293782,"data":"[    0.2s] shard 2: 1102 studies, fill 80.7%, shape (1102, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.758020331,"data":"[    0.2s] shard 3: 1101 studies, fill 80.7%, shape (1101, 6, 16, 256, 256)\n"}
+,{"stream_name":"stdout","time":7.758053161,"data":"[    0.2s] corpus: 4407 studies total\n"}
+,{"stream_name":"stdout","time":7.801169666,"data":"[    0.3s] labelled studies present in cache: 4407\n"}
+,{"stream_name":"stdout","time":7.804980163,"data":"[    0.3s] gold studies available: 58\n"}
+,{"stream_name":"stdout","time":7.805002333,"data":"[    0.3s] \n"}
+,{"stream_name":"stdout","time":7.805005348,"data":"[    0.3s] ################ FOLD 0 ################\n"}
+,{"stream_name":"stdout","time":7.807772688,"data":"[    0.3s] fold 0: train 3914, val 435, gold held out 58\n"}
+,{"stream_name":"stdout","time":15.063236117,"data":"[    7.5s] RadImageNet loaded strict from /kaggle/input/datasets/marwanmath/resnet-50-radimagenet-marwan/ResNet50.pt; 23508032 params\n"}
+,{"stream_name":"stdout","time":15.41749631,"data":"[    7.9s] DataParallel over 2 GPUs\n"}
+,{"stream_name":"stdout","time":30.72728206,"data":"[   23.2s] ep0 loss 0.6402 val macro AUC 0.5083\n"}
+,{"stream_name":"stdout","time":30.72733908,"data":"[   23.2s]     ACL                0.4750\n"}
+,{"stream_name":"stdout","time":30.727345577,"data":"[   23.2s]     MCL                0.2174\n"}
+,{"stream_name":"stdout","time":30.727349593,"data":"[   23.2s]     Medial Meniscus    0.5857\n"}
+,{"stream_name":"stdout","time":30.727353831,"data":"[   23.2s]     Lateral Meniscus   0.2619\n"}
+,{"stream_name":"stdout","time":30.727357497,"data":"[   23.2s]     Medial OA          0.5625\n"}
+,{"stream_name":"stdout","time":30.727361039,"data":"[   23.2s]     Lateral OA         0.8254\n"}
+,{"stream_name":"stdout","time":30.727364561,"data":"[   23.2s]     PF OA              0.4688\n"}
+,{"stream_name":"stdout","time":30.727368258,"data":"[   23.2s]     Effusion           0.5370\n"}
+,{"stream_name":"stdout","time":30.727376792,"data":"[   23.2s]     Synovitis          0.4762\n"}
+,{"stream_name":"stdout","time":30.727379786,"data":"[   23.2s]     Baker's            0.5238\n"}
+,{"stream_name":"stdout","time":30.727382077,"data":"[   23.2s]     Contusion          0.6574\n"}
+,{"stream_name":"stdout","time":30.727384392,"data":"[   23.2s]     Fracture           nan\n"}
+,{"stream_name":"stdout","time":30.729753302,"data":"[   23.2s]     [gold n=58] macro 0.4976  ACL=0.577 MCL=0.441 Medial=0.591 Latera=0.235 Medial=0.574 Latera=0.335 PF OA=0.463 Effusi=0.603 Synovi=0.480 Baker'=0.489 Contus=0.528 Fractu=0.654\n"}
+,{"stream_name":"stdout","time":30.864289999,"data":"[   23.3s] DONE fold 0: final-epoch proxy macro AUC 0.5083\n"}
+,{"stream_name":"stdout","time":31.159098733,"data":"[   23.6s] DONE folds [0]\n"}
+,{"stream_name":"stderr","time":36.470829969,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":36.470859622,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":36.713888834,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":36.713915251,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":37.48495665,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":38.496697846,"data":"[NbConvertApp] Writing 378356 bytes to __results__.html\n"}
+]

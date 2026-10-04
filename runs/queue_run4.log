@@ -1,0 +1,18 @@
+2026-10-03 14:19:55  waiting for cache shards
+2026-10-03 14:20:03  GPU smoke test
+2026-10-03 14:20:05  smoke already on Kaggle (COMPLETE), adopting it
+2026-10-03 14:20:14  smoke ok: corpus 4407, gpus 2
+2026-10-03 14:20:14  rows already in EXPERIMENTS.md: ['#', 'm01', 'm02']
+2026-10-03 14:20:16  m01 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:20:24  m02 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:20:29  m03 already finished on Kaggle (COMPLETE), harvesting
+2026-10-03 14:20:33  m03: download attempt 1 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:21:36  m03: download attempt 2 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:22:40  m03: download attempt 3 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:23:47  m03: download attempt 4 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:24:51  m03: download attempt 5 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:25:54  m03: download attempt 6 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:27:00  m03: download attempt 7 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:28:03  m03: download attempt 8 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:29:08  m03: download attempt 9 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
+2026-10-03 14:30:12  m03: download attempt 10 incomplete: utput file downloaded to C:\Users\acer\Downloads\RSNA-Knee-Abnormality-Detection\runs\m03\m03_oof_fold0.csv 'charmap' codec can't encode characters in position 1423-1425: character maps to <undefined>
